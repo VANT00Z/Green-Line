@@ -12,6 +12,8 @@ body {
     font-style: normal;
     color: black;
     flex: 1;
+    overflow: hidden;
+    height: 100vh;
 }
 
 a {
@@ -19,24 +21,26 @@ a {
 }
 
 .logo{
-    font-size: 36px;
+    font-size: 34px;
     font-weight: 900;
     color:rgba(0, 128, 0, 1);
-    text-shadow: 4px 4px 4px gray;
+    text-shadow: 4px 4px 7px gray;
+    position: absolute;
 }
 
 .logo:hover{
   opacity: 0.8;
+  font-size: 36px;
 }
 
 .button{
     text-decoration: none;
-    outline: 10px;
     text-align: left;
     color:black;
     font-size: 24px;
 
 }
+
 .button:hover{
   opacity: 0.7;
   font-size: 26px;
@@ -47,6 +51,8 @@ a {
   word-spacing: 14px;
   position: absolute;
   font-weight: 700;
+  margin-left: 30%;
+  margin-top: 0.5%;
 }
 
 .ex-inf{
@@ -56,7 +62,8 @@ a {
 }
 
 .other{
-  margin-top: 15%;
+  margin-top: 35%;
+  font-size: 15px;
 }
 
 .container {
@@ -65,7 +72,8 @@ a {
 }
 
 .sidebar {
-  width: 37.5; /* Фиксированная ширина вашего изображения */
+  width: 37.5%; /* Фиксированная ширина вашего изображения */
+  height: 90%;
   flex-shrink: 0; /* Важно! Не позволяет сжиматься */
 }
 
@@ -77,5 +85,21 @@ a {
 
 .content {
   flex: 1; /* Занимает всё оставшееся пространство */
-  padding: 50px;
+  margin-left: 4%;
+  margin-top: 2%;
 }
+
+.ellipse {
+  width: 843px;
+  height: 619px;
+  background-color: rgba(0, 128, 0, 1);
+  border-radius: 50%; /* Это ключевое свойство! */
+  opacity: 60%;
+  margin-left: 35.5%;
+  position: absolute;
+}
+
+.welcome{
+  font-size: 40px;
+}
+
