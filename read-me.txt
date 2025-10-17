@@ -1,0 +1,20 @@
+Idea: OBAMA_craze
+Developer: OBAMA_craze
+Contacts/Help: 
+            Telegram: @Thruth_Vanya
+            Telegram-bot: https://t.me/first_draftbot
+            Git: @VANT00Z
+            Link-for-Git-code: https://github.com/VANT00Z/prjct-1
+
+Orientation:
+1. Главное-меню.html/main.css - css and html for main page
+2. Доставка.html/delivery.css - css and html for 'delivery' page
+3. Контакты.html/contacts.css - css and html for 'contacts' page
+4. Статистика.html/statistics.css - css and html for 'statistics' page
+5. space-page.html/space-page.css - css and html for empty page
+6. доп-информация.html/ex-info.css - css and html for 'ex info' page
+7. folder: imgs - all images for site
+
+Words:
+Hi, now u reading a read-me.txt. This is simple code for my web-site.
+Найти способ выводить всплывающее окно (Доставка.Заказать/История/Активные)
