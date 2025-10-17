@@ -1,10 +1,10 @@
-Идея: Iv. Gal
-Developer: Iv. Gal
+Idea: OBAMA_craze
+Developer: OBAMA_craze
 Contacts/Help: 
             Telegram: @Thruth_Vanya
             Telegram-bot: https://t.me/first_draftbot
             Git: @VANT00Z
-            Link-for-Git-project: 
+            Link-for-Git-code: https://github.com/VANT00Z/prjct-1
 
 Orientation:
 1. Главное-меню.html/main.css - css and html for main page
