@@ -5,7 +5,7 @@
 }
 
 body {
-    display: block;
+    display: grid;
     margin-top: 0;
     font-family: "Montserrat";
     font-optical-sizing: auto;
@@ -29,8 +29,8 @@ a {
 }
 
 .logo:hover{
-  opacity: 0.8;
-  font-size: 36px;
+  transform: translateY(-1px);
+  box-shadow: rgba(0, 0, 0, 0.15);
 }
 
 .button{
@@ -43,7 +43,8 @@ a {
 
 .button:hover{
   opacity: 0.7;
-  font-size: 26px;
+  transform:translateY(-2px);
+  transform: scale(2px);
   word-spacing: 14px;
 }
 
@@ -55,15 +56,40 @@ a {
   margin-top: 0.5%;
 }
 
-.ex-inf{
-  border-radius: 100px;
-  display: flex;
-  font-weight: 600;
+.border-ex-inf{
+  color: rgba(217, 217, 217, 1);
+}
+
+.ex-info{
+  display: inline-block;
+  background-color: rgba(217, 217, 217, 1);
+  color: #333;
+  text-decoration: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  border: none;
+  cursor: pointer;
+}
+
+.ex-info:hover{
+  background-color: rgba(200, 200, 200, 1);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.ex-info:active{
+  transform: translateY(0);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
 .other{
   margin-top: 35%;
   font-size: 15px;
+  border-radius: 50%;
 }
 
 .container {
@@ -73,7 +99,7 @@ a {
 
 .sidebar {
   width: 37.5%; /* Фиксированная ширина вашего изображения */
-  height: 90%;
+  height: 100%;
   flex-shrink: 0; /* Важно! Не позволяет сжиматься */
 }
 
@@ -93,7 +119,7 @@ a {
   width: 843px;
   height: 619px;
   background-color: rgba(0, 128, 0, 1);
-  border-radius: 50%; /* Это ключевое свойство! */
+  border-radius: 50%;
   opacity: 60%;
   margin-left: 35.5%;
   position: absolute;
@@ -103,3 +129,6 @@ a {
   font-size: 40px;
 }
 
+.upper{
+  display: absolute;
+}

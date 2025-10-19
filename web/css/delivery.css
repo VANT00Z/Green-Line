@@ -19,12 +19,22 @@ a {
 
 
 .logo{
-    font-size: 40px;
+    font-size: 34px;
     font-weight: 900;
     color:rgba(0, 128, 0, 1);
+    text-shadow: 4px 4px 7px gray;
 }
 
 .logo:hover{
-    font-size: 42px;
-    text-shadow: 0px 0px 5px grey;
+  transform: translateY(-1px);
+  box-shadow: rgba(0, 0, 0, 0.15);
+}
+
+.order-window{
+    width: 300px;
+    height: 100px;
+    text-align: center;
+    padding: 15px;
+    border: 3px solid black;
+    border-radius: 10px;
 }
