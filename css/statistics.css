@@ -35,3 +35,15 @@ a {
   transform: translateY(-1px);
   box-shadow: rgba(0, 0, 0, 0.15);
 }
+
+.logo-name{
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-content: flex-start;
+}
+
+.title-page{
+    font-weight: 900;
+    font-size: 20px;
+}
