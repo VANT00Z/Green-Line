@@ -16,11 +16,7 @@ body {
 
 a {
     text-decoration: none;
-}
-
-.space{
-    text-align: center;
-    margin: 350px;
+    color: black;
 }
 
 .logo{
@@ -28,7 +24,6 @@ a {
     font-weight: 900;
     color:rgba(0, 128, 0, 1);
     text-shadow: 4px 4px 7px gray;
-    position: absolute;
 }
 
 .logo:hover{
@@ -36,9 +31,43 @@ a {
   box-shadow: rgba(0, 0, 0, 0.15);
 }
 
-.contacts{
-    font-size: 36px;
-    font-weight: 900px;
-    outline: 10px;
-    text-decoration: none;
+.logo-name{
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-content: flex-start;
+}
+
+.title-name{
+    font-size: 20px;
+    font-weight: 900;
+}
+
+.container{
+    font-size: 30px;
+    font-weight: 450;
+    padding-left: 30px;
+}
+
+.contact-number{
+    display: flex;
+    flex-direction: column;
+    letter-spacing: 10%;
+}
+
+.contact-tg{
+    display: flex;
+    flex-direction: column;
+    letter-spacing: 10%;
+}
+
+.contact-mail{
+    display: flex;
+    flex-direction: column;
+    letter-spacing: 10%;
+}
+
+.slogan{
+    font-size: 30px;
+    font-weight: 700;
 }
