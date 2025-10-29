@@ -4,6 +4,34 @@
     padding: 0;
 }
 
+@media only screen and (max-width < 660px) {
+    .slogan{
+        display: none;
+        opacity: 0;
+        visibility: hidden;
+    }
+    .sidebar{
+        display: none;
+    }
+    .contacts{
+        line-height: 80px;
+    }
+    .id{
+        font-weight: 700;
+        margin-left: 100px;
+        font-style: italic;
+    }
+}
+
+@media only screen and (max-width: 600px) and (max-width: 900){
+    
+}
+
+@media only screen and (max-width: 900px){
+
+}
+
+
 body {
     display: block;
     margin-top: 0;
@@ -12,6 +40,8 @@ body {
     font-weight: 400;
     font-style: normal;
     color: black;
+    overflow: hidden;
+    height: 100vh;
 }
 
 a {
@@ -19,14 +49,32 @@ a {
     color: black;
 }
 
-.gl-cont{
+/* Общий контейнер */
+.container {
     display: flex;
-    min-height: 100%;
-}
-.sidebar{
-    width: 37.5%; /* Фиксированная ширина вашего изображения */
+    min-height: 100%; /* На всю высоту экрана */
+    width: 100%;
     height: 100%;
-    flex-shrink: 0;
+    font-size: 30px;
+    font-weight: 450;
+}
+
+/* Ставим пикчу */
+.sidebar {
+  width: 30%; /* Фиксированная ширина вашего изображения */
+  height: 100%;
+  flex-shrink: 0; /* Важно! Не позволяет сжиматься */
+}
+
+.sidebar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Чтобы изображение заполнило область */
+}
+
+/* Пошел наш основной контент*/
+.content {
+  flex: 1; /* Занимает всё оставшееся пространство */
 }
 
 .logo{
@@ -53,59 +101,37 @@ a {
     font-weight: 900;
 }
 
-.container{
-    width: 70%;
-    height: 100%;
-    font-size: 30px;
-    font-weight: 450;
-    padding-left: 30px;
-    letter-spacing: 20%;
+.contacts{
+    padding: 90px;
+    line-height: 80px;
 }
 
-.contact-number{
-    display: flex;
+.contact{
+    display: flex; 
     flex-direction: column;
     letter-spacing: 20%;
-}
-
-.contact-tg{
-    display: flex;
-    flex-direction: column;
-}
-
-.contact-mail{
-    display: flex;
-    flex-direction: column;
 }
 
 .slogan{
     font-size: 30px;
     font-weight: 700;
     transform: rotateZ(9.52deg);
+    opacity: 1;
+    transition: opacity 0.3s ease;
+    visibility: visible;
+    cursor: default;
+    margin-top: 50px;
+    margin-left: 50%;
 }
 
-.num-id{
+.id{
     font-weight: 700;
+    margin-left: 216px;
+    font-style: italic;
 }
 
-.tg-id{
-    font-weight: 700;
-}
-
-.mail-id{
-    font-weight: 700;
-}
-
-.num-lab{
-    letter-spacing: 2px;
-}
-
-.tg-lab{
-    letter-spacing: 2px;
-}
-
-.mail-lab{
-    letter-spacing: 2px;
+.lab{
+    letter-spacing: 5px;
 }
 
 .extra-cont{
@@ -117,5 +143,6 @@ a {
     position: absolute;
     bottom: 0;
     left: 0;
-    padding: 20px;
+    padding: 35px;
 }
+

@@ -101,6 +101,7 @@ a {
   margin-top: 35%;
   font-size: 15px;
   border-radius: 50%;
+  cursor: default;
 }
 
 .container {
