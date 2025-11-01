@@ -4,7 +4,7 @@
     padding: 0;
 }
 
-@media only screen and (max-width < 660px) {
+@media only screen and (max-width: 660px) {
     .slogan{
         display: none;
         opacity: 0;
@@ -12,15 +12,17 @@
     }
     .sidebar{
         display: none;
+        visibility: hidden;
     }
     .contacts{
+        padding: 10px;
         line-height: 80px;
     }
     .id{
         font-weight: 700;
-        margin-left: 100px;
         font-style: italic;
     }
+    
 }
 
 @media only screen and (max-width: 600px) and (max-width: 900){
@@ -103,13 +105,14 @@ a {
 
 .contacts{
     padding: 90px;
-    line-height: 80px;
+    line-height: 50px;
 }
 
 .contact{
     display: flex; 
     flex-direction: column;
     letter-spacing: 20%;
+    padding: 10px;
 }
 
 .slogan{
@@ -128,6 +131,7 @@ a {
     font-weight: 700;
     margin-left: 216px;
     font-style: italic;
+    padding: 10px;
 }
 
 .lab{

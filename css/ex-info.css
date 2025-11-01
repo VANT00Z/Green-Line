@@ -4,6 +4,7 @@
     padding: 0;
 }
 
+/* Основа */
 body {
     display: block;
     margin-top: 0;
@@ -12,6 +13,8 @@ body {
     font-weight: 400;
     font-style: normal;
     color: black;
+    overflow: hidden;
+    height: 100vh;
 }
 
 a {
@@ -19,6 +22,13 @@ a {
     color: black;
 }
 
+.container{
+    height: 100vh;
+    width: 100vh;
+    padding: 32px;
+}
+
+/* Лого */
 .logo-name{
     display: flex;
     flex-direction: column;
@@ -38,7 +48,64 @@ a {
   box-shadow: rgba(0, 0, 0, 0.15);
 }
 
+/* Заголовок */
 .title-page{
     font-size: 20px;
     font-weight: 900;
+}
+
+/* Текст */
+.texts{
+    display: flex;
+    flex-direction: column;
+}
+.text1{
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.text2{
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* Дополнительные источники и ссылки */
+.links{
+    width: 100vh;
+    display: flex;
+    flex-direction: row;
+    margin-top: 55%;
+    padding: 30px;
+}
+
+.developers{
+    font-size: 14px;
+    font-weight: 900;
+}
+
+.learns-cont{
+
+}
+
+.learns{
+    font-size: 14px;
+    font-weight: 900;
+}
+
+.leg-cont{
+    width: 260px;
+}
+
+.legals{
+    font-size: 14px;
+    font-weight: 900;
+    word-break: keep-all;
+}
+
+.git{
+    font-size: 32px;
+    font-weight: 900;
+    transform: rotate(-90deg);
+    margin-left: 91%;
+    position: absolute;
 }
