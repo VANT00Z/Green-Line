@@ -13,8 +13,7 @@ body {
     font-weight: 400;
     font-style: normal;
     color: black;
-    overflow: hidden;
-    height: 100vh;
+
 }
 
 a {
@@ -60,12 +59,12 @@ a {
     flex-direction: column;
 }
 .text1{
-    font-size: 16px;
+    font-size: 24px;
     font-weight: 600;
 }
 
 .text2{
-    font-size: 16px;
+    font-size: 24px;
     font-weight: 600;
 }
 
@@ -74,8 +73,13 @@ a {
     width: 100vh;
     display: flex;
     flex-direction: row;
-    margin-top: 55%;
+    margin-top: 42%;
     padding: 30px;
+    gap: 100px;
+}
+
+.dev-cont{
+    width: 500px;
 }
 
 .developers{
@@ -84,7 +88,8 @@ a {
 }
 
 .learns-cont{
-
+    margin-left: 50%;
+    flex-direction: row;
 }
 
 .learns{
@@ -93,7 +98,8 @@ a {
 }
 
 .leg-cont{
-    width: 260px;
+    width: 500px;
+    flex-direction: column;
 }
 
 .legals{
