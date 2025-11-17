@@ -7,29 +7,53 @@
 /* Media */
 
 /* laptop (900 px) */
-@media only screen and (min-width: 900px) {    
-    .git{
-        padding: 90px 26rem 30px 40px ;
-        rotate: 270deg;
+@media only screen and (min-width: 900px) {
+    /* padding: T R B L*/
+
+    /* Текст */
+    .texts{
+        width: 1700px;
+        height: 250px;
+        font-size: 24px;
+    }
+
+    .text1{
+        padding: 100px 10px 10px 90px;
+        width: 600px;
+    }
+
+    .text2{
+        padding: 10px 10px 20px 40rem;
+        width: 1200px;
+    }
+
+    /* Дополнительные источники и ссылки */
+
+    .dev-cont{
+        width: 520px;
+        height: 60;
+        padding: 29rem 0px 0px 50px;
     }
 
     .developers{
         width: 520px;
-        padding: 25rem 0px 50px 50px;
     }
-
 
     .learns{
-        width: 470px;
-        padding: 25em 0px 50px 50px;
+        width: 620px;
+        padding: 29rem 0px 0 50px;
     }
-
 
     .legals{
         width: 470px;
-        padding: 25rem 0px 50px 50px;
+        padding: 29rem 0px 0px 50px;
     }
 
+    /* padding: T R B L*/
+    .git{
+        padding: 50px 22rem 0px 0px;
+        rotate: 270deg;
+    }
 }
 
 /* pad (600 - 900 px) */
@@ -69,7 +93,6 @@ a {
 .container{
     height: 100vh;
     width: 100vh;
-    padding: 32px;
 }
 
 /* Лого */
@@ -101,22 +124,13 @@ a {
 /* Текст */
 .texts{
     font-weight: 600;
-    font-size: 24px;
-}
-.text1{
-    font-size: 24px;
-    font-weight: 600;
-}
-
-.text2{
-    font-size: 24px;
-    font-weight: 600;
+    text-align: left;
 }
 
 /* Дополнительные источники и ссылки */
 .links{
-    width: 100vh;
     display: flex;
+    height: 150px;
 }
 
 .developers{
