@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
 * {
     margin: 0;
     padding: 0;
@@ -11,63 +12,65 @@
     /* padding: T R B L*/
 
     /* Текст */
-    .texts{
-        height: 320px;
-        font-size: 24px;
+    .texts {
+        height: 500px;
+        font-size: 28px;
         font-weight: 600;
     }
 
-    .text1{
+    .text1 {
         height: 145px;
-        width: 600px;
+        width: 800px;
+        padding: 120px 0px 0px 90px;
     }
 
-    .text2{
+    .text2 {
         height: 145px;
-        width: 1006px;
+        width: 1100px;
+        padding: 40px 0px 0px 400px;
     }
 
     /* Дополнительные источники и ссылки */
-    .links{
+    .links {
         display: flex;
         height: 120px;
-        padding: 360px 25px 30px 32px; 
+        padding: 170px 25px 30px 32px;
     }
 
-    .dev-cont{
-        width: 390px;
+    .dev-cont {
+        width: 400px;
         height: 76px;
-        padding: 30px 0px 30px 50px; 
+        padding: 30px 0px 30px 50px;
     }
 
-    .learn-cont{
+    .learn-cont {
         height: 76px;
-        padding: 30px 0px 30px 140px; 
-    }
-    /* padding: B L T R*/
-    .leg-cont{
-        height: 76px;
-        padding: 30px 0px 30px 140px; 
+        width: 580px;
+        padding: 30px 0px 30px 140px;
     }
 
-    .git{
-        height: 47px;
-        padding: 80px 0px 30px 0px;
-        transform: rotate(-90deg);
+    .leg-cont {
+        height: 76px;
+        padding: 30px 0px 30px 100px;
+    }
+
+    .git-cont {
+        writing-mode: sideways-lr;
+        padding: 0px 0px 0px 220px;
     }
 }
 
 /* pad (600 - 900 px) */
-@media only screen and (min-width: 600px) and (max-width: 900px){    
-    .git{
+@media only screen and (min-width: 600px) and (max-width: 900px) {
+    .git {
         transform: rotate(-90deg);
         margin-left: 2%;
     }
 }
 
 /* phone (660 px) */
-@media only screen and (max-width: 660px) {    
-    .git{
+@media only screen and (max-width: 660px) {
+    .git {
         transform: rotate(-90deg);
         margin-left: 20%;
     }
@@ -91,67 +94,67 @@ a {
     color: black;
 }
 
-.content{
+.content {
     height: 100%;
     width: 100%;
 }
 
 /* Лого */
-.logo-name{
+.logo-name {
     display: flex;
     flex-direction: column;
     padding: 30px;
     align-content: flex-start;
 }
 
-.logo{
+.logo {
     font-size: 34px;
     font-weight: 900;
-    color:rgba(0, 128, 0, 1);
+    color: rgba(0, 128, 0, 1);
     text-shadow: 4px 4px 7px gray;
 }
 
-.logo:hover{
-  transform: translateY(-1px);
-  box-shadow: rgba(0, 0, 0, 0.15);
+.logo:hover {
+    transform: translateY(-1px);
+    box-shadow: rgba(0, 0, 0, 0.15);
 }
 
 /* Заголовок */
-.title-page{
+.title-page {
     font-size: 20px;
     font-weight: 900;
 }
 
 /* Текст */
-.texts{
+.texts {
     font-weight: 600;
     text-align: left;
 }
 
 /* Дополнительные источники и ссылки */
-.links{
+.links {
     display: flex;
 }
 
-.developers{
+.developers {
     font-size: 16px;
     font-weight: 900;
     white-space: pre-wrap;
 }
 
-.learns{
+.learns {
     font-size: 16px;
     font-weight: 900;
     white-space: pre-wrap;
 }
 
-.legals{
+.legals {
     font-size: 16px;
     font-weight: 900;
     white-space: pre-wrap;
 }
 
-.git{
+.git {
     font-size: 48px;
     font-weight: 900;
 }
