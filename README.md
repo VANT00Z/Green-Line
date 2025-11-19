@@ -3,8 +3,8 @@
     </head>
     <body>
     <h1>GREEN LINE</h1>
-    <h2>Idea: <b>OBAMA_craze</b></h2>
-    <h2>Developer: <b>OBAMA_craze</b></h2>
+    <h2>Idea: <b>huh</b></h2>
+    <h2>Developer: <b>huh</b></h2>
     <ul><h2>Contacts/Help:</h2>
         <li><h3><a href="https://discord.com/users/893886556920766554">Discord</a></h3></li>
         <li><h3><a href="https://github.com/VANT00Z">Git</a></h3></li>
