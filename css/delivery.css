@@ -1,8 +1,11 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
 * {
     margin: 0;
     padding: 0;
 }
+
+/* base */
 
 body {
     display: block;
@@ -18,71 +21,153 @@ a {
     color: black;
 }
 
-.title-page{
+.title-page {
     font-weight: 900;
     font-size: 20px;
 }
 
-.logo{
+/* logo */
+.logo {
     font-size: 34px;
     font-weight: 900;
-    color:rgba(0, 128, 0, 1);
+    color: rgba(0, 128, 0, 1);
     text-shadow: 4px 4px 7px gray;
     margin-top: 0;
 }
 
-.logo:hover{
-  transform: translateY(-1px);
-  box-shadow: rgba(0, 0, 0, 0.15);
+.logo:hover {
+    transform: translateY(-1px);
+    box-shadow: rgba(0, 0, 0, 0.15);
 }
 
-.popup1{
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.5);
-    display: none;
-}
-
-.order-window{
-    display: flex;
-    flex-direction: column;
-}
-
-.name{
-    position: relative;
-    width: 196px;
-}
-.logo-name{
+.logo-name {
     padding: 30px;
     display: flex;
     flex-direction: column;
     align-content: flex-start;
+    width: 200px;
 }
 
-.buttons{
-    display: flex;
-    align-items: center;
-    flex-direction: column;
-    font-size: 16px;
-    font-weight: 450;
-    padding: 60px;
-    margin-top: 9%;
+/* Login */
+.login-border {
+    position: absolute;
+    margin-left: 100rem;
 }
 
-.order-btn{
-    font-size: 36px;
+.login-btn {
+    border: none;
+    border-radius: none;
+    border-color: none;
+}
+
+.login-button {
+    font-size: 64px;
     font-weight: 900;
 }
 
-.active-btn{
-    font-size: 36px;
-    font-weight: 900;
+@keyframes login-anim {
+    from {}
+    
+    to {}
 }
 
-.history-btn{
-    font-size: 36px;
-    font-weight: 900;
+/* Content */
+.content {
+    width: 100%;
+    height: 100%;
+}
+
+/* popup buttons */
+
+/* Order Button */
+.order-border {
+    color: rgba(217, 217, 217, 1);
+}
+
+.order-button {
+    display: inline-block;
+    background-color: rgba(217, 217, 217, 1);
+    color: #333;
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 0px 13px 13px 0px;
+    font-weight: bold;
+    font-size: 64px;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    border: none;
+    cursor: pointer;
+}
+
+.order-button:hover {
+    background-color: rgba(200, 200, 200, 1);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.order-button:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Story Button */
+.story-border {
+    color: rgba(217, 217, 217, 1);
+}
+
+.story-button {
+    display: inline-block;
+    background-color: rgba(217, 217, 217, 1);
+    color: #333;
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 0px 13px 13px 0px;
+    font-weight: bold;
+    font-size: 64px;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    border: none;
+    cursor: pointer;
+}
+
+.story-button:hover {
+    background-color: rgba(200, 200, 200, 1);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.story-button:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Active Button */
+.active-border {
+    color: rgba(217, 217, 217, 1);
+}
+
+.active-button {
+    display: inline-block;
+    background-color: rgba(217, 217, 217, 1);
+    color: #333;
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 0px 13px 13px 0px;
+    font-weight: bold;
+    font-size: 64px;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    border: none;
+    cursor: pointer;
+}
+
+.active-button:hover {
+    background-color: rgba(200, 200, 200, 1);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.active-button:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
