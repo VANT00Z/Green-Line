@@ -18,8 +18,9 @@
         <li><h3><a href="https://github.com/VANT00Z/prjct-1/blob/main/%D0%B4%D0%BE%D0%BF-%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8F.html">доп-информация.html</a>/<a href="https://github.com/VANT00Z/prjct-1/blob/main/css/ex-info.css">ex-info.css</a> - css and html for 'ex info' page</h3></li>
     </ol>
     <ul><h2>Folders:</h2>
-    <li><h3><a href="https://github.com/VANT00Z/prjct-1/tree/main/imgs">imgs</a> - all images for site</h3></li>
-    <li><h3><a href="https://github.com/VANT00Z/prjct-1/tree/main/css">css</a> - style for site</li></h3></ul>
+        <li><h3><a href="https://github.com/VANT00Z/prjct-1/tree/main/imgs">imgs</a> - all images for site</h3></li>
+        <li><h3><a href="https://github.com/VANT00Z/prjct-1/tree/main/css">css</a> - style for site</li></h3></ul>
+        <li><h3><a href="">scripts</a> - scripts for site</h3></li>
     <h2>P.S.:</h2>
     <h3>Hi, now u reading a read-me. This is simple code for my web-site.</h3>
     </body>
