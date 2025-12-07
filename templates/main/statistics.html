@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Статистика - GreenLine{% endblock %}
+{% block meta_description %}Статистика переработки мусора{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/statistics.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="logo-name">
+    <a href="{% url 'main:index' %}" class="logo">GreenLine</a>
+    <label class="title-page">Статистика</label>
+</div>
+{% endblock %}
