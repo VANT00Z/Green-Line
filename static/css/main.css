@@ -178,16 +178,19 @@
 
 /* Base */
 body {
-  display: grid;
-  margin-top: 0;
+  display: flex;
+  /* margin-top: 0; */
   font-family: "Montserrat";
   font-optical-sizing: auto;
   font-style: normal;
   color: black;
-  flex: 1;
-  overflow: hidden;
-  
   height: 100vh;
+  overflow: hidden;
+}
+
+html {
+  touch-action: manipulation;
+  -ms-touch-action: manipulation;
 }
 
 a {
