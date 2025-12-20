@@ -1,11 +1,6 @@
 document.addEventListener('DOMContentLoaded', function () {
-    // Находим все кнопки с классом order-button
     const orderButtons = document.querySelectorAll('.order-button');
-    console.log('Найдено кнопок:', orderButtons.length); // Проверка 2
-
-    // Находим popup
     const orderPopup = document.querySelector('.order-popup');
-    console.log('Popup найден:', orderPopup); // Проверка 3
 
     if (!orderPopup || orderButtons.length === 0) {
         console.error('Не найдены необходимые элементы!');
