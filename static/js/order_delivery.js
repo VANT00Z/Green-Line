@@ -2,11 +2,6 @@ document.addEventListener('DOMContentLoaded', function () {
     const orderButtons = document.querySelectorAll('.order-button');
     const orderPopup = document.querySelector('.order-popup');
 
-    if (!orderPopup || orderButtons.length === 0) {
-        console.error('Не найдены необходимые элементы!');
-        return;
-    }
-
     // Функция для открытия popup
     function openPopup() {
         orderPopup.style.display = 'block';
