@@ -9,7 +9,7 @@
 {% endblock %}
 
 {% block content %}
-<script src="{% static 'js/delivery-script.js' %}" style="display: none;"></script>
+<script src="{% static 'js/order_delivery.js' %}" style="display: none;"></script>
 <div class="logo-name">
     <a href="{% url 'main:index' %}" class="logo">GreenLine</a>
     <label class="title-page">Доставка</label>
@@ -17,10 +17,11 @@
         <a class="login-btn" href="#">Login</a>
     </div>
 </div>
+
 <div class="content">
     <div class="button">
         <div class="order-border">
-            <a class="order-button" href="#">Заказать</a>
+            <a class="order-button" href="#" id="open_order_popup">Заказать</a>
         </div>
         <div class="story-border">
             <a class="story-button" href="#">История</a>
@@ -31,24 +32,31 @@
     </div>
     <div class="ellipse"></div>
 </div>
+
 <div class="order-popup">
-    <div class="order-content">
-        <input class="order-name" placeholder="Введите имя">
-        <input class="order-surname" placeholder="Введите фамилию">
-        <input class="order-adress" placeholder="Введите адрес">
-        <input class="order-ex" placeholder="Введите доп информацию">
-        <button class="close-popup">×</button>
+    <div class="order-popup-container">
+        <div class="order-popup-body">
+            <input class="order-name" placeholder="Введите имя">
+            <input class="order-surname" placeholder="Введите фамилию">
+            <input class="order-adress" placeholder="Введите адрес">
+            <input class="order-ex" placeholder="Введите доп информацию">
+            <button class="close-order-popup">×</button>
+        </div> 
     </div>
 </div>
+
 <div class="story-popup">
-    <div class="story-content">
-        Puk
+    <div class="story-popup-container">
+        <div class="story-popup-body">
+            <button class="close-story-popup">×</button>
+        </div> 
     </div>
 </div>
+
 <div class="active-popup">
     <div class="active-content">
         Puk
     </div>
 </div>
-<script src="static\js\order_delivery.js"></script>
+<script src='static/js/order_delivery.js'></script>
 {% endblock %}
