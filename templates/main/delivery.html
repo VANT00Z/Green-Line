@@ -9,7 +9,6 @@
 {% endblock %}
 
 {% block content %}
-<script src="{% static 'js/order_delivery.js' %}" style="display: none;"></script>
 <div class="logo-name">
     <a href="{% url 'main:index' %}" class="logo">GreenLine</a>
     <label class="title-page">Доставка</label>
@@ -54,9 +53,12 @@
 </div>
 
 <div class="active-popup">
-    <div class="active-content">
-        Puk
+    <div class="active-popup-container">
+        <div class="active-popup-body">
+            <button class="active-popup-popup">×</button>
+        </div> 
     </div>
 </div>
-<script src='static/js/order_delivery.js'></script>
+
+<script src="{% static 'js/order_delivery.js' %}"></script>
 {% endblock %}

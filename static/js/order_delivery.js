@@ -2,6 +2,11 @@ document.addEventListener('DOMContentLoaded', function () {
     const orderButtons = document.querySelectorAll('.order-button');
     const orderPopup = document.querySelector('.order-popup');
 
+    if (!orderPopup || orderButtons.length === 0) {
+        console.error('Не найдены необходимые элементы!');
+        return;
+    }
+
     // Функция для открытия popup
     function openPopup() {
         orderPopup.style.display = 'block';
@@ -14,7 +19,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Добавляем обработчик клика на каждую кнопку
     orderButtons.forEach(button => {
-        button.addEventListener('click', openPopup);
+        button.addEventListener('click', function(event) {
+            event.preventDefault();
+            openPopup();
+        });
     });
 
     // Закрытие popup при клике на затемненную область
@@ -47,6 +55,11 @@ document.addEventListener('DOMContentLoaded', function () {
     const storyPopup = document.querySelector('.story-popup');
     const closeStoryButton = document.querySelector('.close-story-popup');
 
+    if (!storyPopup || storyButton.length === 0) {
+        console.error('Не найдены необходимые элементы для popup истории!');
+        return;
+    }
+
     // Функция для открытия popup
     function openPopup() {
         storyPopup.style.display = 'block';
@@ -59,7 +72,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Добавляем обработчик клика на каждую кнопку
     storyButton.forEach(button => {
-        button.addEventListener('click', openPopup);
+        button.addEventListener('click', function(event) {
+            event.preventDefault();
+            openPopup();
+        });
     });
 
     // Закрытие popup при клике на затемненную область
