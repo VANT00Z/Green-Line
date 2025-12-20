@@ -115,6 +115,22 @@ a {
     display: none;
 }
 
+.close-popup {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 30px;
+    background: none;
+    border: none;
+    color: #333;
+    cursor: pointer;
+    padding: 5px 10px;
+}
+
+.close-popup:hover {
+    color: #ff0000;
+}
+
 .order-content{
     border-color: black;
     border-radius: 10px;
