@@ -60,6 +60,38 @@ a {
     font-weight: 700;
 }
 
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-direction: column;
+}
+
+.user-name {
+    font-size: 24px;
+    font-weight: 600;
+    color: rgba(0, 128, 0, 1);
+}
+
+.logout-btn {
+    padding: 8px 16px;
+    background-color: rgba(0, 128, 0, 1);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background-color 0.3s;
+    font-family: "Montserrat", sans-serif;
+}
+
+.logout-btn:hover {
+    background-color: rgba(0, 100, 0, 1);
+}
+
 .login-button {
     font-size: 64px;
     font-weight: 900;
