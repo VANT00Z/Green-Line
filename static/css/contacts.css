@@ -1,7 +1,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
 * {
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
 
 @media only screen and (max-width: 660px) {
@@ -15,14 +18,35 @@
         visibility: hidden;
     }
     .contacts{
-        padding: 10px;
-        line-height: 80px;
+        padding: 20px;
+        line-height: 60px;
     }
     .id{
         font-weight: 700;
         font-style: italic;
+        margin-left: 0;
+        font-size: 18px;
     }
-    
+    .contact {
+        padding: 15px;
+        margin-bottom: 15px;
+    }
+    .lab {
+        font-size: 14px;
+    }
+    .logo-name {
+        padding: 20px;
+    }
+    .logo {
+        font-size: 28px;
+    }
+    .title-name {
+        font-size: 18px;
+    }
+    .extra {
+        padding: 20px;
+        font-size: 12px;
+    }
 }
 
 @media only screen and (max-width: 600px) and (max-width: 900){
@@ -37,13 +61,15 @@
 body {
     display: block;
     margin-top: 0;
-    font-family: "Montserrat", sans-serif;
+    font-family: "Montserrat", "Inter", sans-serif;
     font-optical-sizing: auto;
     font-weight: 400;
     font-style: normal;
-    color: black;
-    overflow: hidden;
-    height: 100vh;
+    color: #1a1a1a;
+    overflow-x: hidden;
+    overflow-y: auto;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
 }
 
 a {
@@ -80,10 +106,13 @@ a {
 }
 
 .logo{
-    font-size: 34px;
+    font-size: 38px;
     font-weight: 900;
-    color:rgba(0, 128, 0, 1);
-    text-shadow: 4px 4px 7px gray;
+    background: linear-gradient(135deg, #00a86b 0%, #00d084 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    transition: all 0.3s ease;
 }
 
 .logo:hover{
@@ -112,19 +141,45 @@ a {
     display: flex; 
     flex-direction: column;
     letter-spacing: 20%;
-    padding: 10px;
+    padding: 20px;
+    background: white;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+}
+
+.contact:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 168, 107, 0.15);
 }
 
 .slogan{
-    font-size: 30px;
-    font-weight: 700;
-    transform: rotateZ(9.52deg);
+    font-size: 36px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #1a1a1a 0%, #00a86b 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    transform: rotateZ(2deg);
     opacity: 1;
-    transition: opacity 0.3s ease;
+    transition: all 0.3s ease;
     visibility: visible;
     cursor: default;
     margin-top: 50px;
-    margin-left: 50%;
+    margin-left: 50px;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px) rotateZ(2deg);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) rotateZ(2deg);
+    }
 }
 
 .id{
@@ -132,6 +187,15 @@ a {
     margin-left: 216px;
     font-style: italic;
     padding: 10px;
+    color: #00a86b;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-size: 20px;
+}
+
+.id:hover {
+    color: #00d084;
+    text-decoration: underline;
 }
 
 .lab{
@@ -148,5 +212,10 @@ a {
     bottom: 0;
     left: 0;
     padding: 35px;
+    font-size: 14px;
+    color: #666;
+    background: rgba(255, 255, 255, 0.9);
+    width: 100%;
+    border-top: 2px solid rgba(0, 168, 107, 0.1);
 }
 

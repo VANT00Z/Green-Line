@@ -42,11 +42,65 @@
 <div class="order-popup">
     <div class="order-popup-container">
         <div class="order-popup-body">
-            <input class="order-name" placeholder="Введите имя">
-            <input class="order-surname" placeholder="Введите фамилию">
-            <input class="order-adress" placeholder="Введите адрес">
-            <input class="order-ex" placeholder="Введите доп информацию">
             <button class="close-order-popup">×</button>
+            <h2 style="font-size: 28px; font-weight: 700; margin-bottom: 25px; color: #1a1a1a; text-align: center;">Оформить заказ</h2>
+            
+            <div class="order-content">
+                <h3 style="font-size: 20px; font-weight: 600; margin-bottom: 20px; color: #333;">Выберите материалы:</h3>
+                <div class="materials-grid">
+                    <div class="material-card" data-material="plastic">
+                        <div class="material-icon">♻️</div>
+                        <div class="material-name">Пластик</div>
+                        <div class="material-price">от 15 ₽/кг</div>
+                        <input type="number" class="quantity-input" placeholder="Количество (кг)" min="0" step="0.1" data-price="15">
+                    </div>
+                    <div class="material-card" data-material="paper">
+                        <div class="material-icon">📄</div>
+                        <div class="material-name">Бумага</div>
+                        <div class="material-price">от 12 ₽/кг</div>
+                        <input type="number" class="quantity-input" placeholder="Количество (кг)" min="0" step="0.1" data-price="12">
+                    </div>
+                    <div class="material-card" data-material="glass">
+                        <div class="material-icon">🍶</div>
+                        <div class="material-name">Стекло</div>
+                        <div class="material-price">от 10 ₽/кг</div>
+                        <input type="number" class="quantity-input" placeholder="Количество (кг)" min="0" step="0.1" data-price="10">
+                    </div>
+                    <div class="material-card" data-material="metal">
+                        <div class="material-icon">🔩</div>
+                        <div class="material-name">Металл</div>
+                        <div class="material-price">от 20 ₽/кг</div>
+                        <input type="number" class="quantity-input" placeholder="Количество (кг)" min="0" step="0.1" data-price="20">
+                    </div>
+                    <div class="material-card" data-material="electronics">
+                        <div class="material-icon">📱</div>
+                        <div class="material-name">Электроника</div>
+                        <div class="material-price">от 50 ₽/шт</div>
+                        <input type="number" class="quantity-input" placeholder="Количество (шт)" min="0" step="1" data-price="50">
+                    </div>
+                    <div class="material-card" data-material="organic">
+                        <div class="material-icon">🌿</div>
+                        <div class="material-name">Органика</div>
+                        <div class="material-price">от 8 ₽/кг</div>
+                        <input type="number" class="quantity-input" placeholder="Количество (кг)" min="0" step="0.1" data-price="8">
+                    </div>
+                </div>
+                
+                <h3 style="font-size: 20px; font-weight: 600; margin: 30px 0 20px 0; color: #333;">Контактная информация:</h3>
+                <input class="order-name" type="text" placeholder="Введите имя" required>
+                <input class="order-surname" type="text" placeholder="Введите фамилию" required>
+                <input class="order-adress" type="text" placeholder="Введите адрес доставки" required>
+                <input class="order-ex" type="text" placeholder="Дополнительная информация (необязательно)">
+                
+                <div style="margin-top: 25px; padding: 20px; background: #f5f7fa; border-radius: 12px;">
+                    <div style="display: flex; justify-content: space-between; font-size: 20px; font-weight: 700; color: #1a1a1a;">
+                        <span>Итого:</span>
+                        <span id="total-price" style="color: #00a86b;">0 ₽</span>
+                    </div>
+                </div>
+                
+                <button type="button" class="submit-order-btn" onclick="submitOrder()">Оформить заказ</button>
+            </div>
         </div> 
     </div>
 </div>
@@ -55,14 +109,50 @@
     <div class="story-popup-container">
         <div class="story-popup-body">
             <button class="close-story-popup">×</button>
+            <h2 style="font-size: 28px; font-weight: 700; margin-bottom: 25px; color: #1a1a1a; text-align: center;">История заказов</h2>
+            <div style="max-height: 500px; overflow-y: auto;">
+                <div style="padding: 20px; background: #f5f7fa; border-radius: 12px; margin-bottom: 15px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <h3 style="font-size: 20px; font-weight: 700; color: #1a1a1a;">Заказ #001</h3>
+                        <span style="padding: 6px 12px; background: #4caf50; color: white; border-radius: 20px; font-size: 14px; font-weight: 600;">Завершен</span>
+                    </div>
+                    <p style="color: #666; margin-bottom: 8px;"><strong>Материалы:</strong> Пластик (5 кг), Бумага (3 кг)</p>
+                    <p style="color: #666; margin-bottom: 8px;"><strong>Дата:</strong> 15.01.2024</p>
+                    <p style="color: #00a86b; font-size: 18px; font-weight: 700;"><strong>Сумма:</strong> 111 ₽</p>
+                </div>
+                <div style="padding: 20px; background: #f5f7fa; border-radius: 12px; margin-bottom: 15px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <h3 style="font-size: 20px; font-weight: 700; color: #1a1a1a;">Заказ #002</h3>
+                        <span style="padding: 6px 12px; background: #4caf50; color: white; border-radius: 20px; font-size: 14px; font-weight: 600;">Завершен</span>
+                    </div>
+                    <p style="color: #666; margin-bottom: 8px;"><strong>Материалы:</strong> Стекло (8 кг), Металл (2 кг)</p>
+                    <p style="color: #666; margin-bottom: 8px;"><strong>Дата:</strong> 10.01.2024</p>
+                    <p style="color: #00a86b; font-size: 18px; font-weight: 700;"><strong>Сумма:</strong> 100 ₽</p>
+                </div>
+                <p style="text-align: center; color: #999; padding: 20px;">У вас пока нет других заказов</p>
+            </div>
         </div> 
     </div>
 </div>
 
 <div class="active-popup">
-    <div class="active-popup-container">
-        <div class="active-popup-body">
-            <button class="active-popup-popup">×</button>
+    <div class="active-popup-container" style="display: flex; justify-content: center; align-items: center; width: 100%; height: 100%;">
+        <div class="active-popup-body" style="background-color: white; padding: 30px; border-radius: 20px; position: relative; max-width: 700px; width: 90%; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);">
+            <button class="close-active-popup" style="position: absolute; top: 10px; right: 15px; font-size: 30px; background: none; border: none; cursor: pointer; padding: 5px 10px; color: #333; line-height: 1;">×</button>
+            <h2 style="font-size: 28px; font-weight: 700; margin-bottom: 25px; color: #1a1a1a; text-align: center;">Активные заказы</h2>
+            <div style="max-height: 500px; overflow-y: auto;">
+                <div style="padding: 20px; background: linear-gradient(135deg, rgba(0, 168, 107, 0.1) 0%, rgba(0, 208, 132, 0.1) 100%); border-radius: 12px; margin-bottom: 15px; border: 2px solid #00a86b;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <h3 style="font-size: 20px; font-weight: 700; color: #1a1a1a;">Заказ #003</h3>
+                        <span style="padding: 6px 12px; background: #ff9800; color: white; border-radius: 20px; font-size: 14px; font-weight: 600;">В процессе</span>
+                    </div>
+                    <p style="color: #666; margin-bottom: 8px;"><strong>Материалы:</strong> Электроника (2 шт), Пластик (10 кг)</p>
+                    <p style="color: #666; margin-bottom: 8px;"><strong>Дата заказа:</strong> 20.01.2024</p>
+                    <p style="color: #666; margin-bottom: 8px;"><strong>Ожидаемая дата вывоза:</strong> 22.01.2024</p>
+                    <p style="color: #00a86b; font-size: 18px; font-weight: 700;"><strong>Сумма:</strong> 250 ₽</p>
+                </div>
+                <p style="text-align: center; color: #999; padding: 20px;">Других активных заказов нет</p>
+            </div>
         </div> 
     </div>
 </div>

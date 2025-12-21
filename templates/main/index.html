@@ -31,17 +31,87 @@
         </div>
         <div class="other">
             <div class="other-title">
-                <h1 class="welcome">Добро пожаловать</h1>
-                <h2 class="text">На молодёжный проект города Москва. Этот сайт был создан
-                для упрощения процесса сдачи мусора на переработку.
-                Здесь вы можете создать заявку на отправление ваших
-                переробатываемых материалов.Удобная логистика, 
-                быстрая доставка, приветливые работники - все это про наш сайт.</h2>
+                <h1 class="welcome">Добро пожаловать в GreenLine</h1>
+                <h2 class="text">Молодёжный экологический проект города Москва, созданный для упрощения процесса сдачи мусора на переработку. 
+                Здесь вы можете легко создать заявку на вывоз ваших перерабатываемых материалов. 
+                Удобная логистика, быстрая доставка, приветливые работники — всё это про наш сервис.</h2>
             </div>
             <div class="border-ex-inf">
                 <a class="ex-info" href="{% url 'main:ex_info' %}">Подробнее о проекте</a>
             </div>
         </div>
+        
+        <!-- Секция преимуществ -->
+        <div class="features-section">
+            <div class="feature-card">
+                <div class="feature-icon">🚚</div>
+                <h3 class="feature-title">Быстрая доставка</h3>
+                <p class="feature-description">Вывоз мусора в течение 24 часов после оформления заявки</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">♻️</div>
+                <h3 class="feature-title">Экологично</h3>
+                <p class="feature-description">100% материалов отправляется на переработку, а не на свалку</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3 class="feature-title">Выгодно</h3>
+                <p class="feature-description">Получайте вознаграждение за сдачу перерабатываемых материалов</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌱</div>
+                <h3 class="feature-title">Забота о природе</h3>
+                <p class="feature-description">Вместе мы делаем планету чище для будущих поколений</p>
+            </div>
+        </div>
+        
+        <!-- Секция статистики -->
+        <div class="stats-section">
+            <div class="stat-item">
+                <span class="stat-number">500+</span>
+                <span class="stat-label">Довольных клиентов</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">2,500+</span>
+                <span class="stat-label">Килограмм переработано</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">98%</span>
+                <span class="stat-label">Успешных доставок</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">24/7</span>
+                <span class="stat-label">Поддержка клиентов</span>
+            </div>
+        </div>
+        
+        <!-- Как это работает -->
+        <div class="how-it-works">
+            <h2 class="section-title">Как это работает</h2>
+            <div class="steps-container">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3 class="step-title">Зарегистрируйтесь</h3>
+                    <p class="step-description">Создайте аккаунт на нашем сайте. Это займёт всего пару минут. Укажите ваш адрес для удобной доставки.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3 class="step-title">Соберите материалы</h3>
+                    <p class="step-description">Соберите перерабатываемые материалы: пластик, бумагу, стекло, металл или электронику.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3 class="step-title">Оформите заявку</h3>
+                    <p class="step-description">Перейдите в раздел "Доставка" и заполните форму заказа. Укажите тип и количество материалов.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h3 class="step-title">Получите вывоз</h3>
+                    <p class="step-description">Наш курьер заберёт материалы в удобное для вас время. Вы получите уведомление о прибытии.</p>
+                </div>
+            </div>
+        </div>
+        
         <div class="ellipse"></div>
     </div>
 </div>

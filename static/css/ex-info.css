@@ -1,8 +1,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
 
 * {
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
 
 /* Media */
@@ -13,66 +15,121 @@
 
     /* Текст */
     .texts {
-        height: 500px;
-        font-size: 28px;
-        font-weight: 600;
+        height: auto;
+        font-size: 20px;
+        font-weight: 500;
+        line-height: 1.8;
+        padding: 40px;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        margin: 40px;
+        animation: fadeInUp 0.8s ease-out;
+    }
+    
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
     }
 
     .text1 {
-        height: 145px;
-        width: 800px;
-        padding: 120px 0px 0px 90px;
+        margin-bottom: 30px;
+        color: #333;
     }
 
     .text2 {
-        height: 145px;
-        width: 1100px;
-        padding: 40px 0px 0px 400px;
+        color: #555;
     }
 
     /* Дополнительные источники и ссылки */
     .links {
-        display: flex;
-        height: 120px;
-        padding: 170px 25px 30px 32px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        padding: 40px;
+        margin-top: 40px;
     }
 
-    .dev-cont {
-        width: 400px;
-        height: 76px;
-        padding: 30px 0px 30px 50px;
+    .dev-cont, .learn-cont, .leg-cont {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
     }
-
-    .learn-cont {
-        height: 76px;
-        width: 580px;
-        padding: 30px 0px 30px 140px;
-    }
-
-    .leg-cont {
-        height: 76px;
-        padding: 30px 0px 30px 100px;
+    
+    .dev-cont:hover, .learn-cont:hover, .leg-cont:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0, 168, 107, 0.15);
     }
 
     .git-cont {
-        writing-mode: sideways-lr;
-        padding: 0px 0px 0px 220px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
     }
 }
 
 /* pad (600 - 900 px) */
 @media only screen and (min-width: 600px) and (max-width: 900px) {
+    .texts {
+        padding: 30px;
+        margin: 20px;
+        font-size: 18px;
+    }
+    .links {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        padding: 20px;
+    }
     .git {
-        transform: rotate(-90deg);
-        margin-left: 2%;
+        font-size: 36px;
+        padding: 15px 30px;
     }
 }
 
 /* phone (660 px) */
 @media only screen and (max-width: 660px) {
+    .texts {
+        padding: 20px;
+        margin: 15px;
+        font-size: 16px;
+    }
+    .text1, .text2 {
+        font-size: 16px;
+    }
+    .links {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 20px;
+        margin-top: 20px;
+    }
+    .dev-cont, .learn-cont, .leg-cont {
+        padding: 20px;
+    }
+    .developers, .learns, .legals {
+        font-size: 14px;
+    }
     .git {
-        transform: rotate(-90deg);
-        margin-left: 20%;
+        font-size: 32px;
+        padding: 15px 25px;
+        display: block;
+        text-align: center;
+    }
+    .logo-name {
+        padding: 20px;
+    }
+    .logo {
+        font-size: 28px;
+    }
+    .title-page {
+        font-size: 18px;
     }
 }
 
@@ -81,12 +138,15 @@
 body {
     display: block;
     margin-top: 0;
-    font-family: "Montserrat", sans-serif;
+    font-family: "Montserrat", "Inter", sans-serif;
     font-optical-sizing: auto;
     font-weight: 400;
     font-style: normal;
-    color: black;
-    overflow: hidden;
+    color: #1a1a1a;
+    overflow-x: hidden;
+    overflow-y: auto;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
 }
 
 a {
@@ -108,10 +168,13 @@ a {
 }
 
 .logo {
-    font-size: 34px;
+    font-size: 38px;
     font-weight: 900;
-    color: rgba(0, 128, 0, 1);
-    text-shadow: 4px 4px 7px gray;
+    background: linear-gradient(135deg, #00a86b 0%, #00d084 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    transition: all 0.3s ease;
 }
 
 .logo:hover {
@@ -137,28 +200,46 @@ a {
     display: flex;
 }
 
-.developers {
+.developers, .learns, .legals {
     font-size: 16px;
-    font-weight: 900;
-    white-space: pre-wrap;
+    font-weight: 600;
+    line-height: 1.8;
+    color: #333;
     cursor: default;
 }
 
-.learns {
-    font-size: 16px;
-    font-weight: 900;
-    white-space: pre-wrap;
-    cursor: default;
+.developers i, .learns a, .legals a {
+    color: #00a86b;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
 }
 
-.legals {
-    font-size: 16px;
-    font-weight: 900;
-    white-space: pre-wrap;
-    cursor: default;
+.developers i:hover, .learns a:hover, .legals a:hover {
+    color: #00d084;
+    text-decoration: underline;
 }
 
 .git {
-    font-size: 48px;
+    font-size: 42px;
     font-weight: 900;
+    background: linear-gradient(135deg, #00a86b 0%, #00d084 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-decoration: none;
+    padding: 20px 40px;
+    border: 3px solid #00a86b;
+    border-radius: 15px;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.git:hover {
+    background: linear-gradient(135deg, #00a86b 0%, #00d084 100%);
+    -webkit-background-clip: unset;
+    -webkit-text-fill-color: white;
+    background-clip: unset;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 168, 107, 0.3);
 }

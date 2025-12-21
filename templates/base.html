@@ -4,12 +4,37 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
-    <meta name="keywords" content="переработка, переробатываемый мусор, мусор">
-    <meta name="description" content="{% block meta_description %}Логистический сервис по переработке мусора{% endblock %}">
-    <meta name="author" content="huh">
-    <title>{% block title %}GreenLine{% endblock %}</title>
+    <meta name="keywords" content="переработка, перерабатываемый мусор, экология, GreenLine, Москва, вывоз мусора, переработка отходов">
+    <meta name="description" content="{% block meta_description %}Логистический сервис по переработке мусора. Удобная доставка перерабатываемых материалов в Москве.{% endblock %}">
+    <meta name="author" content="GreenLine Team">
+    <meta name="theme-color" content="#00a86b">
+    <title>{% block title %}GreenLine - Экологичная переработка мусора{% endblock %}</title>
     {% block extra_css %}{% endblock %}
     <link rel="icon" href="{% static 'imgs/icons/Logo2.png' %}">
+    <style>
+        /* Глобальные стили для плавных переходов */
+        * {
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+        
+        /* Скроллбар */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #00a86b 0%, #00d084 100%);
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #00d084 0%, #00a86b 100%);
+        }
+    </style>
 </head>
 <body>
     {% block content %}{% endblock %}
