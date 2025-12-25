@@ -80,7 +80,7 @@ DATABASES = {
         'ENGINE': 'django.db.backends.postgresql',
         'NAME': 'greenline_db',
         'USER': 'postgres',
-        'PASSWORD': '36542',
+        'PASSWORD': 'qzwxec101',
         'HOST': 'localhost',
         'PORT': '5432',
     }

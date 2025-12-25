@@ -12,9 +12,9 @@ admin.site.index_title = "Управление сайтом"
 @admin.register(UserProfile)
 class UserProfileAdmin(admin.ModelAdmin):
     list_display = ('user', 'first_name', 'last_name', 'address')
-    list_filter = ('user__is_active',)
+    list_filter = ('user__is_active')
     search_fields = ('user__username', 'first_name', 'last_name', 'address')
-    readonly_fields = ('user',)
+    readonly_fields = ('user')
 
 
 class OrderItemInline(admin.TabularInline):
@@ -22,7 +22,7 @@ class OrderItemInline(admin.TabularInline):
     model = OrderItem
     extra = 1
     fields = ('product', 'quantity', 'price')
-    readonly_fields = ('price',)
+    readonly_fields = ('price')
 
 
 @admin.register(Order)
@@ -30,10 +30,10 @@ class OrderAdmin(admin.ModelAdmin):
     list_display = ('id', 'user', 'order_date', 'status', 'get_total_price', 'get_items_count', 'additional_info')
     list_filter = ('status', 'order_date')
     search_fields = ('user__username', 'additional_info')
-    readonly_fields = ('order_date',)
+    readonly_fields = ('order_date')
     date_hierarchy = 'order_date'
     inlines = [OrderItemInline]
-    list_editable = ('status',)  # Можно изменять статус прямо из списка
+    list_editable = ('status')  # Можно изменять статус прямо из списка
     actions = ['mark_confirmed', 'mark_in_progress', 'mark_completed', 'mark_cancelled']
     
     def get_total_price(self, obj):
