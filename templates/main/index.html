@@ -16,7 +16,7 @@
         <div class="upper">
             <a href="{% url 'main:index' %}" class="logo">GreenLine</a>
             <div class="buttons">
-                <a href="{% url 'main:delivery' %}" class="button">доставка</a>
+                <a href="{% url 'main:delivery' %}" class="button" name="delivery_buutton">доставка</a>
                 <a href="{% url 'main:contacts' %}" class="button">контакты</a>
             </div>
         </div>
@@ -34,6 +34,18 @@
             </div>
         </div>
         <div class="ellipse"></div>
+    </div>
+</div>
+<div class="register-popup">
+    <div class="register-popup-container">
+        <div class="register-popup-body">
+            <input class="register-name" placeholder="Введите имя">
+            <input class="register-surname" placeholder="Введите фамилию">
+            <input class="register-mail" placeholder="Введите email">
+            <input class="register-pass" placeholder="Введите пароль">
+            <input class="register-expass" placeholder="Повторите пароль">
+            <button class="close-register-popup">×</button>
+        </div> 
     </div>
 </div>
 {% endblock %}
