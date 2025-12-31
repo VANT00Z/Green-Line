@@ -1,4 +1,5 @@
 from django.shortcuts import render
+from django.http import HttpResponseNotFound
 
 
 def index(request):
@@ -24,3 +25,6 @@ def contacts(request):
 def ex_info(request):
     """Страница дополнительной информации"""
     return render(request, 'main/ex_info.html')
+
+def custom_page_not_found_view(request, exception):
+    return render(request, "main/404.html", {}, status=404)

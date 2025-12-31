@@ -4,5 +4,5 @@ from django.db import models
 class Registration(models.Model):
     name = models.TextField()
     surname = models.TextField()
-    email = models.TextField()
-    
+    email = models.EmailField()
+    # password = models.TextField()
