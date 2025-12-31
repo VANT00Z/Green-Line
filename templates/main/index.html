@@ -38,7 +38,7 @@
     </div>
 </div>
 
-    <div class="register-popup">
+<div class="register-popup">
     <div class="register-popup-container">
         <div class="register-popup-body">
             <div class="auth-switcher">
@@ -52,7 +52,7 @@
             </div>
             <input class="register-mail" placeholder="Введите email" type="email">
             <input class="register-pass" placeholder="Введите пароль" type="password">
-            <input class="register-expass" placeholder="Повторите пароль">
+            <input class="register-expass" placeholder="Повторите пароль" type="password">
             <button class="close-register-popup">
                 <span class="close-line"></span>
                 <span class="close-line"></span>
@@ -64,6 +64,7 @@
         const finishBtn = document.querySelector('.finish-register');
         const nameField = document.querySelector('.register-name');
         const surnameField = document.querySelector('.register-surname');
+        const passField = document.querySelector('register-pass')
         const expassField = document.querySelector('.register-expass');
         const registerFields = document.querySelector('.register-fields');
 
@@ -81,6 +82,7 @@
                     surnameField.style.display = 'none';
                     expassField.style.display = 'none';
                     registerFields.style.display = 'none';
+                    passField.autocomplete = 'current-password'
                 } else {
                     registerText.textContent = 'Регистрация';
                     finishBtn.textContent = 'зарегистрироваться';
