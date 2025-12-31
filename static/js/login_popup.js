@@ -1,7 +1,7 @@
 console.log('Js is good');
 
 document.addEventListener('DOMContentLoaded', function () {
-    const mainOrder = document.querySelector('order-button');
+    const mainOrder = document.querySelectorAll('#order-button');
     const registerPopup = document.querySelector('.register-popup');
 
     if (!registerPopup || mainOrder.length === 0) {

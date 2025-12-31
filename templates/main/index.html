@@ -38,16 +38,60 @@
     </div>
 </div>
 
-<div class="register-popup">
+    <div class="register-popup">
     <div class="register-popup-container">
         <div class="register-popup-body">
-            <input class="register-name" placeholder="Введите имя">
-            <input class="register-surname" placeholder="Введите фамилию">
+            <div class="auth-switcher">
+                <button class="switch-btn active" data-mode="register">Регистрация</button>
+                <button class="switch-btn" data-mode="login">Авторизация</button>
+            </div>
+            <p class="register-text">Регистрация</p>
+            <div class="register-fields">
+                <input class="register-name" placeholder="Введите имя">
+                <input class="register-surname" placeholder="Введите фамилию">
+            </div>
             <input class="register-mail" placeholder="Введите email" type="email">
             <input class="register-pass" placeholder="Введите пароль" type="password">
             <input class="register-expass" placeholder="Повторите пароль">
-            <button class="close-register-popup">×</button>
-            <button class="finish-register">Зарегистрироваться</button>
+            <button class="close-register-popup">
+                <span class="close-line"></span>
+                <span class="close-line"></span>
+            </button>
+            <button class="finish-register">зарегистрироваться</button>
+    <script>
+        const switchBtns = document.querySelectorAll('.switch-btn');
+        const registerText = document.querySelector('.register-text');
+        const finishBtn = document.querySelector('.finish-register');
+        const nameField = document.querySelector('.register-name');
+        const surnameField = document.querySelector('.register-surname');
+        const expassField = document.querySelector('.register-expass');
+        const registerFields = document.querySelector('.register-fields');
+
+        switchBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                switchBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const mode = btn.dataset.mode;
+                
+                if (mode === 'login') {
+                    registerText.textContent = 'Авторизация';
+                    finishBtn.textContent = 'войти';
+                    nameField.style.display = 'none';
+                    surnameField.style.display = 'none';
+                    expassField.style.display = 'none';
+                    registerFields.style.display = 'none';
+                } else {
+                    registerText.textContent = 'Регистрация';
+                    finishBtn.textContent = 'зарегистрироваться';
+                    nameField.style.display = 'block';
+                    surnameField.style.display = 'block';
+                    expassField.style.display = 'block';
+                    registerFields.style.display = 'flex';
+                }
+            });
+        });
+    </script>
         </div> 
     </div>
 </div>
