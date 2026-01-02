@@ -16,9 +16,9 @@
         <div class="upper">
             <a href="{% url 'main:index' %}" class="logo">GreenLine</a>
             <div class="buttons">
-                <a id="order-button" class="button" href="#" name="delivery_button">доставка</a>
+                <a id="order-button" class="button" href="register/" name="delivery_button">доставка</a>
                 <a id="contact-button" class="button" href="{% url 'main:contacts' %}">контакты</a>
-                <a id="statistic-button" class="button" href="#">статистика</a>
+                <a id="statistic-button" class="button" href="">статистика</a>
             </div>
         </div>
         <div class="other">
@@ -47,11 +47,11 @@
             </div>
             <p class="register-text">Регистрация</p>
             <div class="register-fields">
-                <input class="register-name" placeholder="Введите имя">
-                <input class="register-surname" placeholder="Введите фамилию">
+                <input name="name" class="register-name" placeholder="Введите имя">
+                <input name="surname" class="register-surname" placeholder="Введите фамилию">
             </div>
-            <input class="register-mail" placeholder="Введите email" type="email">
-            <input class="register-pass" placeholder="Введите пароль" type="password">
+            <input name="mail" class="register-mail" placeholder="Введите email" type="email">
+            <input name="password" class="register-pass" placeholder="Введите пароль" type="password">
             <input class="register-expass" placeholder="Повторите пароль" type="password">
             <button class="close-register-popup">
                 <span class="close-line"></span>

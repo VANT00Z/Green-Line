@@ -130,6 +130,20 @@ a {
     font-weight: 600;
     text-align: left;
     cursor: default;
+    animation-name: fadeIn;
+    animation-duration: 1.2s;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 /* Дополнительные источники и ссылки */

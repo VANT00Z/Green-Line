@@ -1,8 +1,11 @@
 from django.db import models
 
-# Создание таблицы на основе класса
-class Registration(models.Model):
-    name = models.TextField()
-    surname = models.TextField()
-    email = models.EmailField()
-    # password = models.TextField()
+
+class User(models.Model):
+    name = models.CharField('Имя', max_length=20)
+    surname = models.TextField('Фамилия', max_length=30)
+    email = models.EmailField('email')
+    password = models.TextField('Пароль')
+
+    class Meta():
+        db_table = 'Users'
