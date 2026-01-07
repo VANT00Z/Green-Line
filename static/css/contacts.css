@@ -152,6 +152,10 @@ a {
     padding: 10px;
 }
 
+.social-info:hover {
+    filter: drop-shadow(0 0 10px rgba(0, 128, 0, 1));
+}
+
 .lab {
     letter-spacing: 5px;
 }
