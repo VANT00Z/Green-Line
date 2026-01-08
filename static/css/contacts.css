@@ -6,11 +6,6 @@
 }
 
 @media only screen and (max-width: 660px) {
-    .slogan {
-        display: none;
-        opacity: 0;
-        visibility: hidden;
-    }
 
     .sidebar {
         display: none;
@@ -150,10 +145,6 @@ a {
     margin-left: 216px;
     font-style: italic;
     padding: 10px;
-}
-
-.social-info:hover {
-    filter: drop-shadow(0 0 10px rgba(0, 128, 0, 1));
 }
 
 .lab {

@@ -12,7 +12,6 @@
   .logo {
     font-size: 34px;
     font-weight: 900;
-    color: rgba(0, 128, 0, 1);
     text-shadow: 4px 4px 7px gray;
     position: absolute;
   }
@@ -69,7 +68,6 @@
   .other {
     margin-top: 35%;
     font-size: 15px;
-    border-radius: 50%;
   }
 
   .finish-register {
@@ -86,7 +84,6 @@
   .logo {
     font-size: 34px;
     font-weight: 900;
-    color: rgba(0, 128, 0, 1);
     text-shadow: 4px 4px 7px gray;
     position: absolute;
     padding: 20px 40px;
@@ -133,7 +130,6 @@
   .other {
     margin-top: 35%;
     font-size: 15px;
-    border-radius: 50%;
     padding: 20px 40px;
   }
 }
@@ -144,7 +140,6 @@
   .logo {
     font-size: 32px;
     font-weight: 900;
-    color: rgba(0, 128, 0, 1);
     text-shadow: 4px 4px 7px gray;
     position: absolute;
     padding: 20px 40px;
@@ -211,6 +206,10 @@ a {
 /* Styles */
 
 /* Logo style */
+.logo {
+  color: rgba(0, 128, 0, 1);
+}
+
 .logo:hover {
   transform: translateY(-1px);
   box-shadow: rgba(0, 0, 0, 0.15);
@@ -415,7 +414,7 @@ a {
 }
 
 .switch-btn.active {
-  background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+  background: linear-gradient(135deg, #11998e 0%, #15582f 100%);
   color: white;
   box-shadow:
     0 4px 15px rgba(56, 239, 125, 0.3),
@@ -445,7 +444,7 @@ a {
 .register-text {
   font-size: 32px;
   font-weight: 800;
-  background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+  background: linear-gradient(135deg, #11998e 0%, #15582f 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -492,7 +491,7 @@ a {
 }
 
 .close-register-popup:hover {
-  background: linear-gradient(135deg, #0d7a6f, #11998e);
+  background: linear-gradient(135deg, #11998e 0%, #15582f 100%);
   transform: rotate(90deg) scale(1.1);
   box-shadow:
     0 6px 20px rgba(17, 153, 142, 0.4),
@@ -557,7 +556,7 @@ a {
   cursor: pointer;
   border: none;
   border-radius: 12px;
-  background: linear-gradient(135deg, #00c851 0%, #00a844 100%);
+  background: linear-gradient(135deg, #11998e 0%, #15582f 100%);
   margin: 20px auto 0;
   padding: 16px 32px;
   font-size: 20px;
@@ -591,7 +590,7 @@ a {
 .finish-register:hover {
   transform: translateY(-3px);
   box-shadow:
-    0 12px 35px rgba(0, 200, 81, 0.5),
+    0 12px 35px rgba(0, 128, 0, 0.5),
     0 6px 15px rgba(0, 0, 0, 0.15),
     inset 0 1px 0 rgba(255, 255, 255, 0.4);
   background: linear-gradient(135deg, #00d957 0%, #00b84d 100%);
