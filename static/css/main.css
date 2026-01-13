@@ -308,10 +308,15 @@ a {
   flex-direction: column;
   align-items: center;
   max-width: 600px;
-  width: 90%;
+  width: 600px;
   padding: 40px;
   background-color: white;
-  border-radius: 20px
+  border-radius: 20px;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 10%;
+  filter: drop-shadow(0 0 20px black);
+  animation: popupFade 0.4s ease-in;
 }
 
 .popup-form {
@@ -321,9 +326,10 @@ a {
 
 .register-popup-body p {
   color: #008000;
-  font-size: 24px;
+  font-size: 30px;
   font-weight: 800;
-  padding-bottom: 15px;
+  padding-bottom: 18px;
+  cursor: default;
 }
 
 .register-popup-body input {
@@ -331,6 +337,7 @@ a {
   margin-bottom: 10px;
   border-radius: 10px;
   padding: 5px 10px;
+  width: 200px;
 }
 
 .reg-button {
@@ -340,6 +347,11 @@ a {
   padding: 10px 15px;
   font-weight: 700;
   font-size: 16px;
+  cursor: pointer;
+}
+
+.reg-button:hover {
+  box-shadow: 0 5px 20px #140f0bbe;
 }
 
 .register-popup-body a {
@@ -358,4 +370,19 @@ a {
 
 .close-register-popup:hover {
   color: red;
+}
+
+.reg-change:hover {
+  text-decoration: underline;
+}
+
+@keyframes popupFade {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
