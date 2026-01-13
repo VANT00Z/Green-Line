@@ -1,102 +1,57 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}GreenLine - Главная{% endblock %}
+{% block title %}
+  GreenLine - Главная
+{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/main.css' %}">
+  <link rel="stylesheet" href="{% static 'css/main.css' %}" />
 {% endblock %}
 
 {% block content %}
-<div class="container">
+  <div class="container">
     <div class="sidebar">
-        <img src="{% static 'imgs/forest.jpg' %}" alt="Лес">
+      <img src="{% static 'imgs/forest.jpg' %}" alt="Лес" />
     </div>
     <div class="content">
-        <div class="upper">
-            <a href="{% url 'main:index' %}" class="logo">GreenLine</a>
-            <div class="buttons">
-                <a id="order-button" class="button" href="register/" name="delivery_button">доставка</a>
-                <a id="contact-button" class="button" href="{% url 'main:contacts' %}">контакты</a>
-                <a id="statistic-button" class="button" href="">статистика</a>
-            </div>
+      <div class="upper">
+        <a href="{% url 'main:index' %}" class="logo">GreenLine</a>
+        <div class="buttons">
+          <a id="order-button" class="button" href="#" name="delivery_button">доставка</a>
+          <a id="contact-button" class="button" href="{% url 'main:contacts' %}">контакты</a>
+          <a id="statistic-button" class="button" href="">статистика</a>
         </div>
-        <div class="other">
-            <div class="other-title">
-                <h1 class="welcome">Добро пожаловать</h1>
-                <h2 class="text">На молодёжный проект города Москва. Этот сайт был создан
-                для упрощения процесса сдачи мусора на переработку.
-                Здесь вы можете создать заявку на отправление ваших
-                переробатываемых материалов. Удобная логистика, 
-                быстрая доставка, приветливые работники - все это про наш сайт.</h2>
-            </div>
-            <div class="border-ex-inf">
-                <a class="ex-info" href="{% url 'main:ex_info' %}">Подробнее о проекте</a>
-            </div>
+      </div>
+      <div class="other">
+        <div class="other-title">
+          <h1 class="welcome">Добро пожаловать</h1>
+          <h2 class="text">На молодёжный проект города Москва. Этот сайт был создан для упрощения процесса сдачи мусора на переработку. Здесь вы можете создать заявку на отправление ваших переробатываемых материалов. Удобная логистика, быстрая доставка, приветливые работники - все это про наш сайт.</h2>
         </div>
-        <div class="ellipse"></div>
+        <div class="border-ex-inf">
+          <a class="ex-info" href="{% url 'main:ex_info' %}">Подробнее о проекте</a>
+        </div>
+      </div>
+      <div class="ellipse"></div>
     </div>
-</div>
-
-<div class="register-popup">
+  </div>
+  <div id="register-popup" class="register-popup">
     <div class="register-popup-container">
-        <div class="register-popup-body">
-            <div class="auth-switcher">
-                <button class="switch-btn active" data-mode="register">Регистрация</button>
-                <button class="switch-btn" data-mode="login">Авторизация</button>
-            </div>
-            <p class="register-text">Регистрация</p>
-            <div class="register-fields">
-                <input name="name" class="register-name" placeholder="Введите имя">
-                <input name="surname" class="register-surname" placeholder="Введите фамилию">
-            </div>
-            <input name="mail" class="register-mail" placeholder="Введите email" type="email">
-            <input name="password" class="register-pass" placeholder="Введите пароль" type="password">
-            <input class="register-expass" placeholder="Повторите пароль" type="password">
-            <button class="close-register-popup">
-                <span class="close-line"></span>
-                <span class="close-line"></span>
-            </button>
-            <button class="finish-register">зарегистрироваться</button>
-    <script>
-        const switchBtns = document.querySelectorAll('.switch-btn');
-        const registerText = document.querySelector('.register-text');
-        const finishBtn = document.querySelector('.finish-register');
-        const nameField = document.querySelector('.register-name');
-        const surnameField = document.querySelector('.register-surname');
-        const passField = document.querySelector('register-pass')
-        const expassField = document.querySelector('.register-expass');
-        const registerFields = document.querySelector('.register-fields');
-
-        switchBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                switchBtns.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                
-                const mode = btn.dataset.mode;
-                
-                if (mode === 'login') {
-                    registerText.textContent = 'Авторизация';
-                    finishBtn.textContent = 'войти';
-                    nameField.style.display = 'none';
-                    surnameField.style.display = 'none';
-                    expassField.style.display = 'none';
-                    registerFields.style.display = 'none';
-                    passField.autocomplete = 'current-password'
-                } else {
-                    registerText.textContent = 'Регистрация';
-                    finishBtn.textContent = 'зарегистрироваться';
-                    nameField.style.display = 'block';
-                    surnameField.style.display = 'block';
-                    expassField.style.display = 'block';
-                    registerFields.style.display = 'flex';
-                }
-            });
-        });
-    </script>
-        </div> 
+      <div class="register-popup-body">
+        <p>Регистрация</p>
+        <form method="post" action="" class="popup-form">
+          <input title="Введите сюда имя" id="register-name" name="name" type="text" placeholder="Имя" />
+          <input title="Введите сюда фамилию" id="register-surname" name="surname" type="text" placeholder="Фамилия" />
+          <input title="Введите сюда почту" id="register-email" name="email" type="email" placeholder="Почта" />
+          <input title="Введите сюда пароль" id="register-password" name="password" type="text" placeholder="Пароль" />
+          <input title="Введите сюда пароль повторно" id="register-rep-password" name="rep-password" type="text" placeholder="Повтор пароля" />
+        </form>
+        <button class="reg-button" type="submit">Зарегистрироваться</button>
+        <a id="register-to-auth" class="reg-change" href="#">Есть аккаунт?</a>
+        <a class="close-register-popup" href="#">Закрыть</a>
+      </div>
     </div>
-</div>
+  </div>
 
-<script src="{% static 'js/login_popup.js' %}"></script>
+  <script src="{% static 'js/login_popup.js' %}"></script>
 {% endblock %}

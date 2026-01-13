@@ -9,4 +9,4 @@ class AjaxRegistrationForm(UserCreationForm):
 
     class Meta(UserCreationForm.Meta):
         model = User
-        fields = ("name", "surname", "mail", "password")
+        fields = ["name", "surname", "mail", "password"]

@@ -1,5 +1,3 @@
-console.log('Js is good');
-
 document.addEventListener('DOMContentLoaded', function () {
     const mainOrder = document.querySelectorAll('#order-button');
     const registerPopup = document.querySelector('.register-popup');

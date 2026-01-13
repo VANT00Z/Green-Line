@@ -8,4 +8,4 @@ class User(models.Model):
     password = models.TextField('Пароль')
 
     class Meta():
-        db_table = 'Users'
+        db_table = 'users'
