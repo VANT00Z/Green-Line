@@ -2,7 +2,7 @@
 {% load static %}
 
 {% block title %}
-  GreenLine - Главная
+  GreenPorno - Главная
 {% endblock %}
 
 {% block extra_css %}
@@ -39,19 +39,32 @@
     <div class="register-popup-container">
       <div class="register-popup-body">
         <p>Регистрация</p>
-        <form method="post" action="" class="popup-form">
-          <input title="Введите сюда имя" id="register-name" name="name" type="text" placeholder="Имя" />
-          <input title="Введите сюда фамилию" id="register-surname" name="surname" type="text" placeholder="Фамилия" />
-          <input title="Введите сюда почту" id="register-email" name="email" type="email" placeholder="Почта" />
-          <input title="Введите сюда пароль" id="register-password" name="password" type="text" placeholder="Пароль" />
-          <input title="Введите сюда пароль повторно" id="register-rep-password" name="rep-password" type="text" placeholder="Повтор пароля" />
+        <form method="post" action="" class="reg-popup-form">
+          <input title="Введите сюда имя" name="register-name" type="text" placeholder="Имя" />
+          <input title="Введите сюда фамилию" name="register-surname" type="text" placeholder="Фамилия" />
+          <input title="Введите сюда почту" name="register-email" type="email" placeholder="Почта" />
+          <input title="Введите сюда пароль" name="register-password" type="text" placeholder="Пароль" />
+          <input title="Введите сюда пароль повторно" name="register-rep-password" type="text" placeholder="Повтор пароля" />
         </form>
         <button class="reg-button" type="submit">Зарегистрироваться</button>
-        <a id="register-to-auth" class="reg-change" href="#">Есть аккаунт?</a>
+        <a id="change-button" class="reg-change" href="#">Есть аккаунт?</a>
         <a class="close-register-popup" href="#">Закрыть</a>
       </div>
     </div>
   </div>
-
+  <div class="auth-popup">
+    <div class="auth-popup-container">
+      <div class="auth-popup-body">
+        <p>Авторизация</p>
+        <form method="post" class="auth-popup-form">
+          <input name="auth-mail" type="email" title="Введите сюда почту" placeholder="Почта" />
+          <input name="auth-password" type="password" title="Введите сюда пароль" placeholder="Пароль" />
+        </form>
+        <button name="auth-button" class="reg-button" type="submit">Авторизоваться</button>
+        <a id="change-button" class="reg-change" href="#">Нет аккаунта?</a>
+        <a class="close-register-popup" href="#">Закрыть</a>
+      </div>
+    </div>
+  </div>
   <script src="{% static 'js/login_popup.js' %}"></script>
 {% endblock %}
