@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const registerPopup = document.querySelector('.register-popup');
     const authPopup = document.querySelector('.auth-popup');
     const changeButtons = document.querySelectorAll('#change-button');
-    const closeButton = document.querySelector('.close-register-popup');
+    const closeButton = document.querySelector('.close-popup');
     let isReg = true;
 
     if (!registerPopup || mainOrder.length === 0) {
