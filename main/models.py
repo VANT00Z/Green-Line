@@ -12,6 +12,6 @@ class User(models.Model):
         db_table = 'users'
 
 
-class Delivery(models.Model):
-    """ Форма заказа """
-    pass
+# class Delivery(models.Model):
+#     """ Форма заказа """
+#     pass

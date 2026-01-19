@@ -363,12 +363,12 @@ a {
   font-size: 16px;
 }
 
-.close-register-popup {
+.close-popup {
   font-size: 24px;
   font-weight: 800;
 }
 
-.close-register-popup:hover {
+.close-popup:hover {
   color: red;
 }
 
