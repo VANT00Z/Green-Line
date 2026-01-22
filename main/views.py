@@ -13,7 +13,7 @@ def delivery(request):
 
 def statistics(request):
     """Страница статистики"""
-    return render(request, 'main/statistics.html')
+    return render(request, 'main/statistic.html')
 
 
 def contacts(request):

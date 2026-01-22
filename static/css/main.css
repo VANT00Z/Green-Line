@@ -5,7 +5,35 @@
   padding: 0;
 }
 
-/* laptop (900 px) */
+/* Base */
+body {
+  display: flex;
+  /* margin-top: 0; */
+  font-family: "Montserrat";
+  font-optical-sizing: auto;
+  font-style: normal;
+  color: black;
+  height: 100vh;
+  overflow: hidden;
+}
+
+html {
+  touch-action: manipulation;
+  -ms-touch-action: manipulation;
+}
+
+a {
+  text-decoration: none;
+  color: black;
+}
+
+.container {
+  display: flex;
+  min-height: 100%;
+  /* На всю высоту экрана */
+}
+
+/* laptop (1000 px) */
 @media only screen and (min-width: 900px) {
 
   /* T R B L */
@@ -14,12 +42,6 @@
     font-weight: 900;
     text-shadow: 4px 4px 7px gray;
     position: absolute;
-  }
-
-  .container {
-    display: flex;
-    min-height: 100%;
-    /* На всю высоту экрана */
   }
 
   .sidebar {
@@ -48,7 +70,7 @@
     word-spacing: 14px;
     position: absolute;
     font-weight: 700;
-    margin: 0.5% auto auto 30%;
+    margin: 0.5% auto auto 23%;
   }
 
   .ellipse {
@@ -80,12 +102,6 @@
     text-shadow: 4px 4px 7px gray;
     position: absolute;
     padding: 20px 40px;
-  }
-
-  .container {
-    display: flex;
-    min-height: 100%;
-    /* На всю высоту экрана */
   }
 
   .sidebar {
@@ -138,11 +154,6 @@
     padding: 20px 40px;
   }
 
-  .container {
-    display: flex;
-    min-height: 100%;
-    /* На всю высоту экрана */
-  }
 
   .sidebar {
     display: none;
@@ -172,28 +183,6 @@
     border-radius: 50%;
     padding: 20px 40px;
   }
-}
-
-/* Base */
-body {
-  display: flex;
-  /* margin-top: 0; */
-  font-family: "Montserrat";
-  font-optical-sizing: auto;
-  font-style: normal;
-  color: black;
-  height: 100vh;
-  overflow: hidden;
-}
-
-html {
-  touch-action: manipulation;
-  -ms-touch-action: manipulation;
-}
-
-a {
-  text-decoration: none;
-  color: black;
 }
 
 /* Styles */
