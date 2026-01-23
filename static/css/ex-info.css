@@ -9,39 +9,71 @@
 
 /* laptop (900 px) */
 @media only screen and (min-width: 900px) {
-    /* T R B L */
 
     /* Текст */
     .texts {
+        font-size: 26px;
+    }
+
+    .texts p {
+        width: 850px;
         height: auto;
     }
 
     .text1 {
-        height: auto;
-        width: 850px;
+        padding: 5%;
     }
 
     .text2 {
-        height: auto;
-        width: 850px;
+        padding: 10px 0 0 30%;
+    }
+
+    .links {
+        font-size: 16px;
+        padding: 20px 20px;
     }
 }
 
 /* pad (600 - 900 px) */
 @media only screen and (min-width: 600px) and (max-width: 900px) {
-    .git {
-        transform: rotate(-90deg);
-        margin-left: 2%;
+    .texts {
+        font-size: 16px;
+        text-align: justify;
+    }
+
+    .texts p {
+        width: 500px;
+        height: auto;
+    }
+
+    .text1 {
+        padding: 10%;
+    }
+
+    .text2 {
+        padding: 0 20%;
+    }
+
+    .links {
+        font-size: 14px;
+    }
+
+    .links ul p {
+        padding-bottom: 10%;
+        text-align: center;
+    }
+
+    .links ul li {
+        text-align: center;
+        list-style: none;
+        padding-bottom: 10px;
     }
 }
 
 /* phone (660 px) */
-@media only screen and (max-width: 660px) {
-    .git {
-        transform: rotate(-90deg);
-        margin-left: 20%;
-    }
-}
+@media only screen and (max-width: 660px) {}
+
+@media only screen and (max-height: 800px) {}
 
 
 /* Основа */
@@ -53,7 +85,7 @@ body {
     font-weight: 400;
     font-style: normal;
     color: black;
-    /* overflow: hidden; */
+    overflow: hidden;
 }
 
 a {
@@ -94,8 +126,8 @@ a {
 
 /* Текст */
 .texts {
-    font-size: 26px;
     font-weight: 600;
+    height: auto;
     cursor: default;
     text-align: justify;
     animation: fadeIn 1.2s ease-in-out;
@@ -104,14 +136,10 @@ a {
 /* Дополнительные источники и ссылки */
 
 .links {
-    display: flex;
-}
-
-.links {
-    font-size: 16px;
     font-weight: 800;
     animation: fadeIn 1.2s ease-in-out;
     cursor: default;
+    display: flex;
 }
 
 .element p {
