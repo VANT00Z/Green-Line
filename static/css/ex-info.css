@@ -13,46 +13,18 @@
 
     /* Текст */
     .texts {
-        height: 500px;
-        font-size: 28px;
-        font-weight: 600;
+        height: auto;
     }
 
     .text1 {
-        height: 145px;
-        width: 800px;
-        padding: 120px 0px 0px 90px;
+        height: auto;
+        width: 850px;
     }
 
     .text2 {
-        height: 145px;
-        width: 1100px;
-        padding: 40px 0px 0px 400px;
+        height: auto;
+        width: 850px;
     }
-
-    /* Дополнительные источники и ссылки */
-
-    /* .dev-cont {
-        width: 400px;
-        height: 76px;
-        padding: 30px 0px 30px 50px;
-    }
-
-    .learn-cont {
-        height: 76px;
-        width: 580px;
-        padding: 30px 0px 30px 140px;
-    }
-
-    .leg-cont {
-        height: 76px;
-        padding: 30px 0px 30px 100px;
-    }
-
-    .git-cont {
-        writing-mode: sideways-lr;
-        padding: 0px 0px 0px 220px;
-    } */
 }
 
 /* pad (600 - 900 px) */
@@ -122,11 +94,32 @@ a {
 
 /* Текст */
 .texts {
+    font-size: 26px;
     font-weight: 600;
-    text-align: left;
     cursor: default;
-    animation-name: fadeIn;
-    animation-duration: 1.2s;
+    text-align: justify;
+    animation: fadeIn 1.2s ease-in-out;
+}
+
+/* Дополнительные источники и ссылки */
+
+.links {
+    display: flex;
+}
+
+.links {
+    font-size: 16px;
+    font-weight: 800;
+    animation: fadeIn 1.2s ease-in-out;
+    cursor: default;
+}
+
+.element p {
+    right: 100px;
+}
+
+.element {
+    padding: 50px;
 }
 
 @keyframes fadeIn {
@@ -139,15 +132,4 @@ a {
         opacity: 1;
         transform: translateY(0);
     }
-}
-
-/* Дополнительные источники и ссылки */
-
-.links {
-    display: flex;
-}
-
-.title-list {
-    font-size: 24px;
-    font-weight: 800;
 }
