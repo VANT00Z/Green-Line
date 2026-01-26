@@ -28,7 +28,7 @@
         padding: 10px 0 0 30%;
     }
 
-    .links {
+    nav {
         font-size: 16px;
         padding: 20px 20px;
     }
@@ -54,16 +54,16 @@
         padding: 0 20%;
     }
 
-    .links {
+    nav {
         font-size: 14px;
     }
 
-    .links ul p {
+    nav ul p {
         padding-bottom: 10%;
         text-align: center;
     }
 
-    .links ul li {
+    nav ul li {
         text-align: center;
         list-style: none;
         padding-bottom: 10px;
@@ -91,6 +91,10 @@ body {
 a {
     text-decoration: none;
     color: black;
+}
+
+nav a:hover {
+    text-decoration: underline;
 }
 
 .content {
@@ -135,7 +139,7 @@ a {
 
 /* Дополнительные источники и ссылки */
 
-.links {
+nav {
     font-weight: 800;
     animation: fadeIn 1.2s ease-in-out;
     cursor: default;

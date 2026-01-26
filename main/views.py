@@ -11,9 +11,9 @@ def delivery(request):
     return render(request, 'main/delivery.html')
 
 
-def statistics(request):
+def information(request):
     """Страница статистики"""
-    return render(request, 'main/statistic.html')
+    return render(request, 'main/information.html')
 
 
 def contacts(request):

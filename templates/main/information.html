@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+  GreenLine - Информация
+{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'css/information.css' %}" />
+{% endblock %}
+
+{% block content %}
+  <div class="container">
+    <header>
+      <a href="{% url 'main:index' %}" class="logo">GreenLine</a>
+      <p>Информация</p>
+    </header>
+    <ul class="content">
+      <li class="cont-li">
+        <p class="title">Что такое переработка и почему она нужна?</p>
+        <span><u>Переработка мусора</u> - это получение материалов из уже использованных продуктов, например: пластиковые стаканчики, бутылки из под напитков и тому подобное. Весь этот мусор мы можем переработать и сделать новые предметы быта без вреда природе.</span>
+      </li>
+      <li class="cont-li">
+        <p class="title">Статистика</p>
+        <span><u>По данным Росприроднадзора</u>, в 2024 году Росийская инфорстутура сгенерировала более 8,5 млрд тон мусора. Большую часть мусора выбрасывают на свалки. На начало 2025 года в стране насчитывалось не менее 7 тысяч легальных свалок, но некоторые люди выбрасывают мусор в неположенном месте. На конец 2023 года насчитывалось 10,2 тысяч несанкционированных свалок.</span>
+      </li>
+      <li class="cont-li">
+        <p class="title">Виды мусора, которые можно сдать</p>
+        <ul class="type">
+          <p></p>
+          <li></li>
+        </ul>
+      </li>
+      <li class="cont-li">
+        <p class="title">Список источников</p>
+        <ul class="statistic">
+          <p class="title-of-litre">Статистика</p>
+          <li>
+            <a target="_blank" href="https://t-j.ru/garbage/?utm_referrer=https%3A%2F%2Fwww.google.com%2F">Статья о выбросах и угрозах природе на Т-Ж</a>
+          </li>
+          <li>
+            <a target="_blank" href="https://rpn.gov.ru/open-service/analytic-data/statistic-reports/production-consumption-waste/">Отчеты Росприроднадзора</a>
+          </li>
+          <li>
+            <a target="_blank" href="https://rpn.gov.ru/open-service/analytic-data/statistic-reports/unauthorized-landfill/">Информация по несанкционированным свалкам отходов</a>
+          </li>
+          <li>
+            <a target="_blank" href="https://rg.ru/2022/01/19/skolko-vtorsyria-poluchaetsia-vydeliat-iz-bytovogo-musora.html">Статья Российской газеты. Информация о количестве вторсырья</a>
+          </li>
+          <li>
+            <a target="_blank" href=""></a>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+{% endblock %}

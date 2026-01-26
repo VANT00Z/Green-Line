@@ -12,7 +12,6 @@ body {
     font-style: normal;
     color: black;
     height: 100vh;
-    overflow: hidden;
 }
 
 header {
@@ -38,4 +37,32 @@ header a {
 header a:hover {
     transform: translateY(-1px);
     box-shadow: rgba(0, 0, 0, 0.15);
+}
+
+ul {
+    list-style: none;
+}
+
+.content {
+    padding: 0 7%;
+    text-align: center;
+}
+
+.title {
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.content .cont-li {
+    padding: 20px 0;
+}
+
+.content li span {
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.title-of-litre {
+    font-size: 16px;
+    font-weight: 700;
 }
