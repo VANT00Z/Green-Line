@@ -47,6 +47,7 @@ ul {
 .content {
     padding: 0 7%;
     text-align: center;
+    animation: fadeIn 1.2s ease-in;
 }
 
 .title {
@@ -68,6 +69,11 @@ ul {
     font-weight: 700;
 }
 
+.cont-li .type li {
+    display: inline-block;
+    padding: 20px;
+}
+
 .type li p {
     font-size: 16px;
     font-weight: 800;
@@ -78,10 +84,34 @@ ul {
     height: 100px;
 }
 
+.type li .example::before {
+    content: "Например: ";
+}
+
 .type li .res {
     color: green;
 }
 
+.type li .res::after {
+    content: "Можно переработать";
+}
+
 .type li .nonres {
     color: red;
+}
+
+.type li .nonres::after {
+    content: "Нельзя переработать"
+}
+
+@keyframes fadeIn {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
 }
