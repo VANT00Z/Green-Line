@@ -5,6 +5,7 @@
     padding: 0;
 }
 
+
 body {
     display: flex;
     font-family: "Montserrat";
@@ -65,4 +66,22 @@ ul {
 .title-of-litre {
     font-size: 16px;
     font-weight: 700;
+}
+
+.type li p {
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.type li img {
+    width: 100px;
+    height: 100px;
+}
+
+.type li .res {
+    color: green;
+}
+
+.type li .nonres {
+    color: red;
 }
