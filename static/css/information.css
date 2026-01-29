@@ -36,8 +36,8 @@ header a {
 }
 
 header a:hover {
-    transform: translateY(-1px);
-    box-shadow: rgba(0, 0, 0, 0.15);
+    animation: logoAnimation 0.2s ease-in;
+    animation-fill-mode: forwards;
 }
 
 ul {
@@ -50,58 +50,38 @@ ul {
     animation: fadeIn 1.2s ease-in;
 }
 
-.title {
+h1 {
     font-size: 30px;
     font-weight: 800;
+    padding-bottom: 10px;
 }
 
 .content .cont-li {
     padding: 20px 0;
 }
 
-.content li span {
-    font-size: 20px;
+.cont-li span {
+    font-size: 16px;
     font-weight: 500;
 }
 
-.title-of-litre {
-    font-size: 16px;
+.types .type {
+    display: flex;
+    flex-direction: column;
+}
+
+.types .type li .res::before {
     font-weight: 700;
-}
-
-.cont-li .type li {
-    display: inline-block;
-    padding: 20px;
-}
-
-.type li p {
     font-size: 16px;
-    font-weight: 800;
-}
-
-.type li img {
-    width: 100px;
-    height: 100px;
-}
-
-.type li .example::before {
-    content: "Например: ";
-}
-
-.type li .res {
+    content: 'Можно сдать';
     color: green;
 }
 
-.type li .res::after {
-    content: "Можно переработать";
-}
-
-.type li .nonres {
+.types .type li .nonres::before {
+    font-weight: 700;
+    font-size: 16px;
+    content: 'Нельзя сдать';
     color: red;
-}
-
-.type li .nonres::after {
-    content: "Нельзя переработать"
 }
 
 @keyframes fadeIn {
@@ -113,5 +93,15 @@ ul {
     to {
         transform: translateY(0);
         opacity: 1;
+    }
+}
+
+@keyframes logoAnimation {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-2px);
     }
 }
