@@ -68,6 +68,18 @@ h1 {
 .types .type {
     display: flex;
     flex-direction: column;
+    padding: 10px 0;
+}
+
+.type ul li img {
+    width: 100px;
+    height: 100px;
+}
+
+.type ul li p {
+    font-size: 16px;
+    font-weight: 500;
+    width: 200px;
 }
 
 .types .type li .res::before {
