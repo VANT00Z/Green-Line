@@ -28,3 +28,17 @@ def ex_info(request):
 
 def custom_page_not_found_view(request, exception):
     return render(request, "main/404.html", {}, status=404)
+
+
+""" Регистрация / Авторизация """
+
+
+def register(request):
+    if request.method == 'POST':
+        register_name = request.POST.get('name')
+        register_surname = request.POST.get('surname')
+        register_email = request.POST.get('email')
+        register_password = request.POST.get('password')
+        return delivery()
+    else:
+        pass
