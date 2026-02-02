@@ -5,6 +5,7 @@ from .models import User
 import hashlib  # Для хеширования паролей
 from django.db import transaction
 from django.contrib import messages
+import json
 
 
 def index(request):
@@ -42,13 +43,17 @@ def custom_page_not_found_view(request, exception):
 
 def register(request):
     if request.method == 'POST':
-        name = request.POST.get('name')
-        surname = request.POST.get('surname')
-        email = request.POST.get('email')
-        password = request.POST.get('password')
+        name = request.POST.get('register-name')
+        surname = request.POST.get('register-surname')
+        email = request.POST.get('register-email')
+        password = request.POST.get('register-password')
+        ex_password = request.POST.get('register-rep-password')
 
         if not all([name, surname, email, password]):
-            messages.error(request, 'Пожалуйста, заполните все поля')
+            print('Not all inputs is passed')
+            return redirect('main:index')
+        elif password != ex_password:
+            print('ex password not like password')
             return redirect('main:index')
 
         try:
@@ -63,11 +68,14 @@ def register(request):
                     password=hashed_password
                 )
 
+                user.save()
+
             messages.success(request, 'Регистрация прошла успешно!')
-            return redirect('delivery')
+            print(f'Have new user!: {name}')
+            return redirect('main:delivery')
 
         except Exception as e:
-            messages.error(request, f'Произошла ошибка: {str(e)}')
+            print(f'Произошла ошибка: {str(e)}')
             return redirect('main:index')
 
     return redirect('main:index')
