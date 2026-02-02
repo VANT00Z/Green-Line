@@ -82,7 +82,18 @@ def register(request):
 
 def authorization(request):
     if request.method == 'POST':
-        pass
+        in_mail = request.POST.get('auth-mail')
+        in_password = request.POST.get('auth-password')
+        hashed_password = hashlib.sha256(
+                in_password.encode()).hexdigest()
+        
+        try:
+            in_mail = User.objects.get(email=in_mail)
+            in_password = User.objects.get(password=hashed_password)
+        except:
+            print('Указаны неверные данные')
+            return redirect('main:index')
+        return redirect('main:delivery')
 
     return redirect('main:index')
 
