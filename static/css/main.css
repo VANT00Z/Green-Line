@@ -417,6 +417,16 @@ a {
   width: 200px;
 }
 
+.auth-popup-body button {
+  font-family: "Montserrat";
+  background-color: #019601d7;
+  border-radius: 13px;
+  padding: 10px 15px;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+}
+
 .auth-popup-body a {
   padding-top: 10px;
 }

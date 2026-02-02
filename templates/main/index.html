@@ -57,12 +57,12 @@
     <div class="auth-popup-container">
       <div class="auth-popup-body">
         <p>Авторизация</p>
-        <form method="get" name="auth/" class="auth-popup-form">
+        <form method="post" name="auth/" class="auth-popup-form">
           {% csrf_token %}
-          <input name="auth-mail" type="email" title="Введите сюда почту" placeholder="Почта" />
-          <input name="auth-password" type="password" title="Введите сюда пароль" placeholder="Пароль" />
+          <input name="auth-mail" type="email" placeholder="Почта" />
+          <input name="auth-password" type="password" placeholder="Пароль" />
+          <button name="auth-button" type="submit">Авторизоваться</button>
         </form>
-        <button name="auth-button" class="reg-button" type="submit">Авторизоваться</button>
         <a id="change-button" class="reg-change" href="#">Нет аккаунта?</a>
         <a class="close-popup" href="#">Закрыть</a>
       </div>

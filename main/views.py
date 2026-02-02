@@ -70,13 +70,19 @@ def register(request):
 
                 user.save()
 
-            messages.success(request, 'Регистрация прошла успешно!')
-            print(f'Have new user!: {name}')
+            print(f'New registration: {name, surname}')
             return redirect('main:delivery')
 
         except Exception as e:
             print(f'Произошла ошибка: {str(e)}')
             return redirect('main:index')
+
+    return redirect('main:index')
+
+
+def authorization(request):
+    if request.method == 'POST':
+        pass
 
     return redirect('main:index')
 
