@@ -1,64 +1,53 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}Доставка - GreenLine{% endblock %}
-{% block meta_description %}Оформить быстрый вывоз мусора{% endblock %}
+{% block title %}
+  Доставка - GreenLine
+{% endblock %}
+{% block meta_description %}
+  Оформить быстрый вывоз мусора
+{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/delivery.css' %}">
+  <link rel="stylesheet" href="{% static 'css/delivery.css' %}" />
 {% endblock %}
 
 {% block content %}
-<div class="logo-name">
-    <a href="{% url 'main:index' %}" class="logo">GreenLine</a>
+  <header>
+    <a href="{% url 'main:index' %}">GreenLine</a>
     <label class="title-page">Доставка</label>
-    <div class="login-border">
-        <a class="login-btn" href="#">Login</a>
-    </div>
-</div>
+  </header>
 
-<div class="content">
+  <div class="content">
     <div class="button">
-        <div class="order-border">
-            <a class="order-button" href="#" id="open_order_popup">Заказать</a>
-        </div>
-        <div class="story-border">
-            <a class="story-button" href="#">История</a>
-        </div>
-        <div class="active-border">
-            <a class="active-button" href="#">Активные</a>
-        </div>
+      <div class="popup-border">
+        <a class="popup-button" href="#" id="open_order_popup">Заказать</a>
+      </div>
+      <div class="popup-border">
+        <a class="popup-button" href="#">История</a>
+      </div>
+      <div class="popup-border">
+        <a class="popup-button" href="#">Активные</a>
+      </div>
     </div>
     <div class="ellipse"></div>
-</div>
+  </div>
 
-<div class="order-popup">
+  <div class="order-popup">
     <div class="order-popup-container">
-        <div class="order-popup-body">
-            <input class="order-name" placeholder="Введите имя">
-            <input class="order-surname" placeholder="Введите фамилию">
-            <input class="order-adress" placeholder="Введите адрес">
-            <input class="order-ex" placeholder="Введите доп информацию">
-            <button class="close-order-popup">×</button>
-        </div> 
+      <div class="order-popup-body">
+        <p>Заказать</p>
+        <form action="delivery" method="post">
+          <input name="delivery-adress" type="text" placeholder="" />
+          <input name="delivery-date" type="datetime" placeholder="" />
+          <input name="delivery-weight" type="number" placeholder="" />
+          <input name="delivery-description" type="text" placeholder="" />
+          <button type="submit">Оформить</button>
+          <a class="close-popup" href="#">x</a>
+        </form>
+      </div>
     </div>
-</div>
+  </div>
 
-<div class="story-popup">
-    <div class="story-popup-container">
-        <div class="story-popup-body">
-            <button class="close-story-popup">×</button>
-        </div> 
-    </div>
-</div>
-
-<div class="active-popup">
-    <div class="active-popup-container">
-        <div class="active-popup-body">
-            <button class="active-popup-popup">×</button>
-        </div> 
-    </div>
-</div>
-
-<script src="{% static 'js/order_delivery.js' %}"></script>
+  <script src="{% static 'js/order_delivery.js' %}"></script>
 {% endblock %}
