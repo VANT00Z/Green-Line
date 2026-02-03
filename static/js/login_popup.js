@@ -4,18 +4,11 @@ document.addEventListener('DOMContentLoaded', function () {
     const authPopup = document.querySelector('.auth-popup');
     const changeButtons = document.querySelectorAll('#change-button');
     const closeButton = document.querySelector('.close-popup');
-    let isReg = true;
-
-    if (!registerPopup || mainOrder.length === 0) {
-        console.error('Не найдены необходимые элементы!');
-        return;
-    }
 
     // Функция для открытия popup
     function openPopup() {
         registerPopup.style.display = 'block';
         authPopup.style.display = 'none';
-        isReg = true;
     }
 
     // Функция для закрытия popup
@@ -24,7 +17,7 @@ document.addEventListener('DOMContentLoaded', function () {
         authPopup.style.display = 'none';
     }
 
-    // Добавляем обработчик клика на каждую кнопку
+    // Обработчик кликов
     mainOrder.forEach(button => {
         button.addEventListener('click', function (event) {
             event.preventDefault();
@@ -60,15 +53,6 @@ document.addEventListener('DOMContentLoaded', function () {
         button.addEventListener('click', function (event) {
             event.preventDefault();
 
-            if (isReg) {
-                registerPopup.style.display = 'none';
-                authPopup.style.display = 'block';
-                isReg = false;
-            } else {
-                registerPopup.style.display = 'block';
-                authPopup.style.display = 'none';
-                isReg = true;
-            }
         });
     });
 });
