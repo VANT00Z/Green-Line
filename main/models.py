@@ -21,7 +21,7 @@ class Delivery(models.Model):
     address = models.CharField('Адрес', max_length=50)
     date = models.DateField('Дата доставки')
     time = models.TimeField('Время доставки')
-    weight = models.IntegerField('Приблизительный вес', max_length=4)
+    weight = models.IntegerField('Приблизительный вес')
     description = models.TextField('Описание')
 
     class Meta():
