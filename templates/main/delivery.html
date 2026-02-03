@@ -24,26 +24,26 @@
         <a class="popup-button" href="#" id="open_order_popup">Заказать</a>
       </div>
       <div class="popup-border">
-        <a class="popup-button" href="#">История</a>
+        <a class="popup-button" href="#" id="">История</a>
       </div>
       <div class="popup-border">
-        <a class="popup-button" href="#">Активные</a>
+        <a class="popup-button" href="#" id="">Активные</a>
       </div>
     </div>
     <div class="ellipse"></div>
   </div>
 
-  <div class="order-popup">
-    <div class="order-popup-container">
-      <div class="order-popup-body">
+  <div class="delivery-popup">
+    <div class="delivery-popup-container">
+      <div class="delivery-popup-body">
         <p>Заказать</p>
         <form action="delivery" method="post">
-          <input name="delivery-adress" type="text" placeholder="" />
-          <input name="delivery-date" type="datetime" placeholder="" />
-          <input name="delivery-weight" type="number" placeholder="" />
-          <input name="delivery-description" type="text" placeholder="" />
+          <input name="delivery-adress" type="text" placeholder="Адрес" />
+          <input name="delivery-date" type="datetime" placeholder="Дата и время" />
+          <input name="delivery-weight" type="number" placeholder="Приблизительный вес" />
+          <input name="delivery-description" type="text" placeholder="Описание" />
           <button type="submit">Оформить</button>
-          <a class="close-popup" href="#">x</a>
+          <a class="close-popup" href="#">Закрыть</a>
         </form>
       </div>
     </div>

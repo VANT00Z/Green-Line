@@ -21,8 +21,8 @@ class Delivery(models.Model):
     address = models.CharField(max_length=50)
     date = models.DateTimeField()
     weight = models.IntegerField()
-    description = models.TextField(max_length=255)
-    active = models.BooleanField(null=True, blank=True)
+    description = models.TextField(max_length=255, blank=True)
+    active = models.BooleanField(null=True)
 
     class Meta():
         db_table = 'orders'
