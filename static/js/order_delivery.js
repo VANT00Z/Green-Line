@@ -1,7 +1,8 @@
 document.addEventListener('DOMContentLoaded', function () {
-    const deliveryButton = document.querySelector('');
-    const historyButton = document.querySelector('');
-    const activeButton = document.querySelector('');
+    const deliveryButton = document.querySelector('#open-order-popup');
+    const historyButton = document.querySelector('#open-history-popup');
+    const activeButton = document.querySelector('#open-active-popup');
+    const closeButton = document.querySelector('.close-popup');
 
     // open funcs
     function openDeliveryPopup() {
