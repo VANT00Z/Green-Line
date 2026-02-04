@@ -19,27 +19,21 @@
   </header>
 
   <div class="content">
-    <div class="button">
-      <div class="popup-border">
-        <a class="popup-button" href="#" id="open-order-popup">Заказать</a>
-      </div>
-      <div class="popup-border">
-        <a class="popup-button" href="#" id="open-history-popup">История</a>
-      </div>
-      <div class="popup-border">
-        <a class="popup-button" href="#" id="open-active-popup">Активные</a>
-      </div>
+    <div class="buttons">
+      <button id="open-order-popup">Заказать</button>
+      <button id="open-history-popup">История</button>
+      <button id="open-active-popup">Активные</button>
     </div>
     <div class="ellipse"></div>
   </div>
 
-  <div class="delivery-popup">
-    <div class="delivery-popup-container">
-      <div class="delivery-popup-body">
+  <div class="popup" id="delivery-popup">
+    <div class="popup-container">
+      <div class="popup-body">
         <p>Заказать</p>
         <form action="delivery" method="post">
           <input name="delivery-adress" type="text" placeholder="Адрес" />
-          <input name="delivery-date" type="datetime" placeholder="Дата и время" />
+          <input name="delivery-date" type="datetime-local" />
           <input name="delivery-weight" type="number" placeholder="Приблизительный вес" />
           <input name="delivery-description" type="text" placeholder="Описание" />
           <button type="submit">Оформить</button>
@@ -49,5 +43,21 @@
     </div>
   </div>
 
-  <script src="{% static 'js/order_delivery.js' %}"></script>
+  <div class="popup" id="history-popup">
+    <div class="popup-container">
+      <div class="popup-body">
+        <p>История</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="popup" id="active-popup">
+    <div class="popup-container">
+      <div class="popup-body">
+        <p>Активные</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="{% static 'js/delivery_popups.js' %}"></script>
 {% endblock %}

@@ -47,19 +47,29 @@ header label {
     font-size: 20px;
 }
 
+/* Buttons */
+.content .buttons button {
+    font-size: 64px;
+    font-weight: 800;
+    border: #D9D9D9;
+    border-radius: 0 16px 16px 0;
+    padding: 10px 15px;
+}
+
 /* Ellipse */
 .ellipse {
-    width: 843px;
-    height: 619px;
+    width: 850px;
+    height: 650px;
     background-color: rgba(0, 128, 0, 1);
     border-radius: 50%;
     opacity: 60%;
-    left: 70%;
+    left: 70vw;
+    margin-top: 17vh;
     position: absolute;
 }
 
 /* Popups */
-.delivery-popup {
+.popup {
     display: none;
     position: absolute;
     align-items: center;
@@ -72,12 +82,12 @@ header label {
     backdrop-filter: blur(8px);
 }
 
-.delivery-popup-body {
+.popup-body {
     display: flex;
     flex-direction: column;
     align-items: center;
     max-width: 400px;
-    width: 500px;
+    width: 700px;
     padding: 40px;
     background-color: white;
     border-radius: 20px;
@@ -88,12 +98,12 @@ header label {
     animation: popupFade 0.4s ease-in;
 }
 
-.delivery-popup-body form {
+.popup-body form {
     display: flex;
     flex-direction: column;
 }
 
-.delivery-popup-body p {
+.popup-body p {
     color: #008000;
     font-size: 30px;
     font-weight: 800;
@@ -101,7 +111,7 @@ header label {
     cursor: default;
 }
 
-.delivery-popup-body input {
+.popup-body input {
     font-family: "Montserrat";
     margin-bottom: 10px;
     border-radius: 10px;
@@ -109,7 +119,7 @@ header label {
     width: 200px;
 }
 
-.delivery-popup-body button {
+.popup-body button {
     font-family: "Montserrat";
     background-color: #019601d7;
     border-radius: 13px;
@@ -119,13 +129,13 @@ header label {
     cursor: pointer;
 }
 
-.delivery-popup-body a {
+.popup-body a {
     padding-top: 10px;
     font-size: 24px;
     font-weight: 800;
 }
 
-.delivery-popup-body a:hover {
+.popup-body a:hover {
     color: red;
 }
 
