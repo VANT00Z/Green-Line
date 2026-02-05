@@ -339,6 +339,11 @@ a {
   cursor: pointer;
 }
 
+.register-popup-body button:hover {
+  animation: popupButtonHover 0.2s;
+  animation-fill-mode: forwards;
+}
+
 .reg-button:hover {
   box-shadow: 0 5px 20px #140f0bbe;
 }
@@ -427,6 +432,12 @@ a {
   cursor: pointer;
 }
 
+.auth-popup-body button:hover {
+  animation: popupButtonHover 0.2s;
+  animation-fill-mode: forwards;
+}
+
+
 .auth-popup-body a {
   padding-top: 10px;
 }
@@ -440,5 +451,17 @@ a {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes popupButtonHover {
+  from {
+    transform: translateY(0);
+    box-shadow: none;
+  }
+
+  to {
+    transform: translateY(-2px);
+    box-shadow: 0 0 10px 5px gray;
   }
 }
