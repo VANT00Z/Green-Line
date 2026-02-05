@@ -18,7 +18,7 @@ class User(models.Model):
 
 class Delivery(models.Model):
     """ Форма заказа """
-    address = models.CharField(max_length=50)
+    adress = models.CharField(max_length=50)
     date = models.DateTimeField()
     weight = models.IntegerField()
     description = models.TextField(max_length=255, blank=True)

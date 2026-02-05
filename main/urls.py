@@ -10,5 +10,6 @@ urlpatterns = [
     path('contacts', views.contacts, name='contacts'),
     path('ex-info', views.ex_info, name='ex_info'),
     path('register', views.register, name='register'),
-    path('auth', views.authorization, name='auth')
+    path('auth', views.authorization, name='auth'),
+    path('delivery', views.makeOrder, name='delivery')
 ]
