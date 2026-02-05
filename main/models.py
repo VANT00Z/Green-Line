@@ -22,7 +22,7 @@ class Delivery(models.Model):
     date = models.DateTimeField()
     weight = models.IntegerField()
     description = models.TextField(max_length=255, blank=True)
-    active = models.BooleanField(null=True)
+    active = models.BooleanField(null=True, default=True)
 
     class Meta():
         db_table = 'orders'
