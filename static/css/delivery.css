@@ -29,7 +29,7 @@ header a {
     margin-top: 0;
 }
 
-header a:hover {
+header a {
     transform: translateY(-1px);
     box-shadow: rgba(0, 0, 0, 0.15);
 }
@@ -42,18 +42,47 @@ header {
     width: 200px;
 }
 
-header label {
+header p {
     font-weight: 900;
     font-size: 20px;
 }
 
-/* Buttons */
+.content {
+    z-index: 2;
+}
+
+.content .buttons {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    padding-top: 30vh;
+    gap: 10px;
+}
+
 .content .buttons button {
     font-size: 64px;
     font-weight: 800;
-    border: #D9D9D9;
+    border-color: #D9D9D9;
+    width: 550px;
     border-radius: 0 16px 16px 0;
-    padding: 10px 15px;
+    padding: 20px 30px;
+}
+
+.content .buttons button:hover {
+    animation: buttonsHover 0.2s;
+    animation-fill-mode: forwards;
+}
+
+@keyframes buttonsHover {
+    from {
+        transform: translateY(0);
+        box-shadow: none;
+    }
+
+    to {
+        transform: translateY(-5px);
+        box-shadow: -3px 5px #bdbdbd;
+    }
 }
 
 /* Ellipse */
@@ -64,8 +93,9 @@ header label {
     border-radius: 50%;
     opacity: 60%;
     left: 70vw;
-    margin-top: 17vh;
+    top: 45vh;
     position: absolute;
+    z-index: 1;
 }
 
 /* Popups */
@@ -86,7 +116,6 @@ header label {
     display: flex;
     flex-direction: column;
     align-items: center;
-    max-width: 400px;
     width: 700px;
     padding: 40px;
     background-color: white;
@@ -101,6 +130,7 @@ header label {
 .popup-body form {
     display: flex;
     flex-direction: column;
+    align-items: center;
 }
 
 .popup-body p {
@@ -127,6 +157,23 @@ header label {
     font-weight: 700;
     font-size: 16px;
     cursor: pointer;
+}
+
+.popup-body button:hover {
+    animation: popupButtonHover 0.2s;
+    animation-fill-mode: forwards;
+}
+
+@keyframes popupButtonHover {
+    from {
+        transform: translateY(0);
+        box-shadow: none;
+    }
+
+    to {
+        transform: translateY(-2px);
+        box-shadow: 0 0 10px 5px gray;
+    }
 }
 
 .popup-body a {

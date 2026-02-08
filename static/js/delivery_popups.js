@@ -63,7 +63,7 @@ document.addEventListener('DOMContentLoaded', function () {
         closeButton.addEventListener('click', closeAll);
     }
 
-    // clicks - только если есть элементы
+    // other
     if (deliveryButton.length > 0) {
         deliveryButton.forEach(button => {
             button.addEventListener('click', function (event) {
@@ -90,4 +90,22 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         });
     }
+
+    deliveryPopup.addEventListener('click', function (event) {
+        if (event.target === deliveryPopup) {
+            closeDeliveryPopup();
+        }
+    });
+
+    historyPopup.addEventListener('click', function (event) {
+        if (event.target === historyPopup) {
+            closeHistoryPopup();
+        }
+    });
+
+    activePopup.addEventListener('click', function (event) {
+        if (event.target === activePopup) {
+            closeActivePopup();
+        }
+    });
 });
