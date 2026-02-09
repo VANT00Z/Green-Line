@@ -68,6 +68,7 @@ a {
 
   .buttons {
     word-spacing: 14px;
+    font-size: 24px;
     position: absolute;
     font-weight: 700;
     margin: 0.5% auto auto 23%;
@@ -95,7 +96,7 @@ a {
 
 
 /* pad (600 - 900 px) */
-@media only screen and (min-width: 600px) and (max-width: 900px) {
+@media screen and (min-width: 768px) and (max-width: 900px) {
   .logo {
     font-size: 34px;
     font-weight: 900;
@@ -111,6 +112,7 @@ a {
   .buttons {
     line-height: 50px;
     font-weight: 700;
+    font-size: 24px;
     margin: 0.5% auto auto 68%;
     display: flex;
     flex-direction: column;
@@ -145,31 +147,27 @@ a {
 
 
 /* phone (660 px) */
-@media only screen and (max-width: 660px) {
+@media screen and (max-width: 768px) {
   .logo {
     font-size: 32px;
     font-weight: 900;
     text-shadow: 4px 4px 7px gray;
-    position: absolute;
-    padding: 20px 40px;
+    text-align: center;
+    padding: 25%;
   }
-
 
   .sidebar {
     display: none;
   }
 
   .buttons {
-    line-height: 50px;
     font-weight: 700;
-    margin: 0.5% auto auto 56%;
-    display: flex;
-    flex-direction: column;
     position: absolute;
+    text-align: right;
   }
 
   .button {
-    font-size: 24px;
+    font-size: 16px;
     letter-spacing: 3px;
   }
 
@@ -178,10 +176,11 @@ a {
   }
 
   .other {
-    margin-top: 35%;
+    margin-top: 25%;
     font-size: 12px;
     border-radius: 50%;
     padding: 20px 40px;
+    text-align: center;
   }
 }
 
@@ -198,33 +197,25 @@ a {
 }
 
 /* Buttons style */
-.button {
+.buttons a {
   text-decoration: none;
-  position: relative;
   text-align: left;
   color: black;
-  font-size: 24px;
   letter-spacing: 3px;
 }
 
-.button::after {
-  content: '';
-  position: absolute;
-  width: 0;
-  height: 2px;
-  bottom: 0;
-  left: 50%;
-  background: black;
-  transition: all 0.3s ease;
+.buttons a:hover {
+  animation: buttonsHover 1.2s ease-in;
 }
 
-.button:hover::after {
-  width: 100%;
-  left: 0;
-}
+@keyframes buttonsHover {
+  from {
+    text-decoration: none;
+  }
 
-.border-ex-inf {
-  color: rgba(217, 217, 217, 1);
+  to {
+    text-decoration: underline;
+  }
 }
 
 /* Ex-info style */

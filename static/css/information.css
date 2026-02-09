@@ -66,8 +66,7 @@ h1 {
 }
 
 .types .type {
-    display: flex;
-    flex-direction: column;
+    
     padding: 10px 0;
 }
 

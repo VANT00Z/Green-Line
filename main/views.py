@@ -114,9 +114,6 @@ def makeOrder(request):
             print('Not all inputs passed')
             return redirect('main:delivery')
 
-        # elif None:  # Функция проверки даты
-        #     pass
-
         try:
             with transaction.atomic():
                 order = Delivery.objects.create(
