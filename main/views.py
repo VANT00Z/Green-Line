@@ -131,3 +131,15 @@ def makeOrder(request):
             return redirect('main:delivery')
     else:
         return redirect('main:index')
+
+
+def History(request):
+    """ Просмотр истории """
+    if request.method == 'POST':
+        return redirect('main:delivery')
+
+
+def Active(request):
+    """ Просмотр активных """
+    if request.method == 'POST':
+        return redirect('main:delivery')

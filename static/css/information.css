@@ -46,7 +46,6 @@ ul {
 
 .content {
     padding: 0 7%;
-    text-align: center;
     animation: fadeIn 1.2s ease-in;
 }
 
@@ -66,8 +65,13 @@ h1 {
 }
 
 .types .type {
-    
     padding: 10px 0;
+}
+
+.type ul li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .type ul li img {
@@ -114,5 +118,12 @@ h1 {
 
     to {
         transform: translateY(-2px);
+    }
+}
+
+
+@media screen and (max-width: 768px) {
+    .content {
+        text-align: center;
     }
 }
