@@ -30,13 +30,14 @@ a {
 .container {
   display: flex;
   min-height: 100%;
-  /* На всю высоту экрана */
 }
 
 /* laptop (1000 px) */
 @media only screen and (min-width: 900px) {
+  header {
+    text-align: left;
+  }
 
-  /* T R B L */
   .logo {
     font-size: 34px;
     font-weight: 900;
@@ -46,32 +47,28 @@ a {
 
   .sidebar {
     width: 37.5%;
-    /* Фиксированная ширина вашего изображения */
     height: 100%;
     flex-shrink: 0;
-    /* Важно! Не позволяет сжиматься */
   }
 
   .sidebar img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    /* Чтобы изображение заполнило область */
   }
 
   .content {
     flex: 1;
-    /* Занимает всё оставшееся пространство */
     margin-left: 4%;
     margin-top: 2%;
   }
 
   .buttons {
-    word-spacing: 14px;
     font-size: 24px;
-    position: absolute;
     font-weight: 700;
-    margin: 0.5% auto auto 23%;
+    position: absolute;
+    padding-left: 23%;
+    padding-top: 10px;
   }
 
   .ellipse {
@@ -97,6 +94,10 @@ a {
 
 /* pad (600 - 900 px) */
 @media screen and (min-width: 768px) and (max-width: 900px) {
+  header {
+    text-align: left;
+  }
+
   .logo {
     font-size: 34px;
     font-weight: 900;
@@ -116,7 +117,6 @@ a {
     margin: 0.5% auto auto 68%;
     display: flex;
     flex-direction: column;
-    position: absolute;
   }
 
   .button {
@@ -139,7 +139,6 @@ a {
   }
 
   .other {
-    margin-top: 35%;
     font-size: 15px;
     padding: 20px 40px;
   }
@@ -148,12 +147,14 @@ a {
 
 /* phone (660 px) */
 @media screen and (max-width: 768px) {
+  header {
+    text-align: center;
+  }
+
   .logo {
     font-size: 32px;
     font-weight: 900;
     text-shadow: 4px 4px 7px gray;
-    text-align: center;
-    padding: 25%;
   }
 
   .sidebar {
@@ -161,14 +162,11 @@ a {
   }
 
   .buttons {
-    font-weight: 700;
-    position: absolute;
-    text-align: right;
-  }
-
-  .button {
-    font-size: 16px;
-    letter-spacing: 3px;
+    font-weight: 600;
+    margin-top: 40px;
+    text-align: center;
+    padding: 1px 4px;
+    font-size: 14px;
   }
 
   .welcome {
@@ -187,6 +185,7 @@ a {
 /* Styles */
 
 /* Logo style */
+
 .logo {
   color: rgba(0, 128, 0, 1);
 }
@@ -198,23 +197,27 @@ a {
 
 /* Buttons style */
 .buttons a {
-  text-decoration: none;
-  text-align: left;
-  color: black;
+  color: #333;
+  background-color: rgba(217, 217, 217, 1);
+  box-shadow: none;
   letter-spacing: 3px;
+  border-radius: 8px;
+  padding: 3px 7px;
 }
 
 .buttons a:hover {
-  animation: buttonsHover 1.2s ease-in;
+  animation: buttonsHover 0.2s;
+  animation-fill-mode: forwards;
 }
 
 @keyframes buttonsHover {
   from {
-    text-decoration: none;
+    box-shadow: none;
   }
 
   to {
-    text-decoration: underline;
+    background-color: rgba(200, 200, 200, 1);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.7);
   }
 }
 
