@@ -67,11 +67,10 @@ a {
   }
 
   .buttons {
-    word-spacing: 14px;
     font-size: 24px;
     position: absolute;
     font-weight: 700;
-    margin: 0.5% auto auto 23%;
+    margin: 0 auto auto 13%;
   }
 
   .ellipse {
@@ -202,20 +201,9 @@ a {
   text-align: left;
   color: black;
   letter-spacing: 3px;
-}
-
-.buttons a:hover {
-  animation: buttonsHover 1.2s ease-in;
-}
-
-@keyframes buttonsHover {
-  from {
-    text-decoration: none;
-  }
-
-  to {
-    text-decoration: underline;
-  }
+  background: linear-gradient(45deg, gray, white);
+  border-radius: 16px;
+  padding: 10px 15px;
 }
 
 /* Ex-info style */
