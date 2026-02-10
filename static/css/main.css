@@ -30,7 +30,6 @@ a {
 .container {
   display: flex;
   min-height: 100%;
-  /* На всю высоту экрана */
 }
 
 /* laptop (1000 px) */
@@ -41,7 +40,6 @@ a {
     font-size: 34px;
     font-weight: 900;
     text-shadow: 4px 4px 7px gray;
-    position: absolute;
   }
 
   .sidebar {
@@ -68,9 +66,7 @@ a {
 
   .buttons {
     font-size: 24px;
-    position: absolute;
     font-weight: 700;
-    margin: 0 auto auto 13%;
   }
 
   .ellipse {
@@ -115,7 +111,6 @@ a {
     margin: 0.5% auto auto 68%;
     display: flex;
     flex-direction: column;
-    position: absolute;
   }
 
   .button {
@@ -138,7 +133,6 @@ a {
   }
 
   .other {
-    margin-top: 35%;
     font-size: 15px;
     padding: 20px 40px;
   }
@@ -161,13 +155,12 @@ a {
 
   .buttons {
     font-weight: 700;
-    position: absolute;
-    text-align: right;
+    padding-top: 40px;
+    text-align: center;
   }
 
-  .button {
-    font-size: 16px;
-    letter-spacing: 3px;
+  .buttons a {
+    text-align: right;
   }
 
   .welcome {
@@ -196,15 +189,15 @@ a {
 }
 
 /* Buttons style */
-.buttons a {
+/* .buttons a {
   text-decoration: none;
   text-align: left;
   color: black;
   letter-spacing: 3px;
-  background: linear-gradient(45deg, gray, white);
+  background: linear-gradient(45deg, rgb(140, 140, 140), white);
   border-radius: 16px;
-  padding: 10px 15px;
-}
+  padding: 5px 10px;
+} */
 
 /* Ex-info style */
 .ex-info {
