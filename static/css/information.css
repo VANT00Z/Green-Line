@@ -5,6 +5,9 @@
     padding: 0;
 }
 
+p {
+    cursor: default;
+}
 
 body {
     display: flex;
@@ -60,6 +63,10 @@ h1 {
     padding: 20px 0;
 }
 
+.cont-li ul li a {
+    color: black;
+}
+
 .cont-li span {
     font-size: 16px;
     font-weight: 500;
@@ -96,6 +103,13 @@ h1 {
     font-weight: 500;
     width: 200px;
     text-align: left;
+}
+
+.type ul li h3 {
+    font-size: 16px;
+    padding-top: 30px;
+    text-align: left;
+    text-transform: pre;
 }
 
 .types .type li .res::before {
