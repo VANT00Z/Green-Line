@@ -126,6 +126,20 @@ h1 {
     color: red;
 }
 
+.types .type li .blackmet::before {
+    font-size: 16px;
+    font-weight: 700;
+    content: 'Черный металлолом';
+    color: black;
+}
+
+.types .type li .colormet::before {
+    font-size: 16px;
+    font-weight: 700;
+    content: 'Цветной металлолом';
+    color: brown;
+}
+
 @keyframes fadeIn {
     from {
         transform: translateY(20px);
