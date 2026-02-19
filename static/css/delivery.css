@@ -60,12 +60,9 @@ header p {
 }
 
 .content .buttons button {
-    font-size: 64px;
     font-weight: 800;
     border-color: #D9D9D9;
-    width: 550px;
     border-radius: 0 16px 16px 0;
-    padding: 20px 30px;
 }
 
 .content .buttons button:hover {
@@ -115,7 +112,7 @@ header p {
     display: flex;
     flex-direction: column;
     align-items: center;
-    width: 700px;
+    max-width: 700px;
     min-height: 300px;
     padding: 40px;
     background-color: white;
@@ -195,5 +192,29 @@ header p {
     to {
         opacity: 1;
         transform: translateY(0);
+    }
+}
+
+@media only screen and (min-width: 900px) {
+    .content .buttons button {
+        font-size: 64px;
+        width: 550px;
+        padding: 20px 30px;
+    }
+}
+
+@media only screen and (min-width: 768px) and (max-width: 900px) {
+    .content .buttons button {
+        font-size: 32px;
+        width: auto;
+        padding: 20px 30px;
+    }
+}
+
+@media only screen and (max-width: 768px) {
+    .content .buttons button {
+        font-size: 32px;
+        width: auto;
+        padding: 10px 20px;
     }
 }
