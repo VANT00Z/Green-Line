@@ -29,8 +29,13 @@
     }
 
     nav {
+        display: flex;
         font-size: 16px;
         padding: 20px 20px;
+    }
+
+    .element {
+        padding: 50px;
     }
 }
 
@@ -55,6 +60,7 @@
     }
 
     nav {
+        display: flex;
         font-size: 14px;
     }
 
@@ -68,15 +74,37 @@
         list-style: none;
         padding-bottom: 10px;
     }
+
+    .element {
+        padding: 50px;
+    }
 }
 
 /* phone (660 px) */
-@media only screen and (max-width: 660px) {}
+@media only screen and (max-width: 660px) {
+    body {
+        overflow-x: hidden;
+    }
 
-@media only screen and (max-height: 800px) {}
+    .texts {
+        padding: 20px;
+    }
 
+    nav {
+        display: flex;
+        flex-direction: column;
+    }
 
-/* Основа */
+    nav ul {
+        list-style: none;
+    }
+
+    .element {
+        padding: 10px 20px;
+        text-align: center;
+    }
+}
+
 body {
     display: block;
     margin-top: 0;
@@ -85,7 +113,6 @@ body {
     font-weight: 400;
     font-style: normal;
     color: black;
-    overflow: hidden;
 }
 
 a {
@@ -102,7 +129,7 @@ nav a:hover {
     width: 100%;
 }
 
-/* Лого */
+/* Logo */
 .logo-name {
     display: flex;
     flex-direction: column;
@@ -122,13 +149,11 @@ nav a:hover {
     box-shadow: rgba(0, 0, 0, 0.15);
 }
 
-/* Заголовок */
 .title-page {
     font-size: 20px;
     font-weight: 900;
 }
 
-/* Текст */
 .texts {
     font-weight: 600;
     height: auto;
@@ -137,21 +162,16 @@ nav a:hover {
     animation: fadeIn 1.2s ease-in-out;
 }
 
-/* Дополнительные источники и ссылки */
+/* other */
 
 nav {
     font-weight: 800;
     animation: fadeIn 1.2s ease-in-out;
     cursor: default;
-    display: flex;
 }
 
 .element p {
     right: 100px;
-}
-
-.element {
-    padding: 50px;
 }
 
 @keyframes fadeIn {
