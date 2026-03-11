@@ -3,7 +3,6 @@ import sys
 
 
 def main():
-    """Run administrative tasks."""
     os.environ.setdefault('DJANGO_SETTINGS_MODULE',
                           'greenline_project.settings')
     try:
