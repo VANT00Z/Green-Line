@@ -7,7 +7,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-%lbbu0a=8ra-m$ro17)sfs4!q&)493l+wis985tzw=--eq!nmv'
 
 
-DEBUG = False
+DEBUG = True
 
 ALLOWED_HOSTS = ['192.168.2.51', '172.20.10.5',
                  '127.0.0.1', 'greenline-greenline.amvera.io']
