@@ -15,8 +15,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // close
     function closePopup() {
-        registerPopup.style.display = 'none';
-        authPopup.style.display = 'none';
+        if (isReg) {
+            registerPopup.style.display = 'none';
+        }
+        else {
+            authPopup.style.display = 'none';
+        }
     }
 
     mainOrder.forEach(button => {
