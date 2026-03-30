@@ -78,7 +78,7 @@ prjct-1/
 
 - Backend Developer - Иван Галактионов
 - Frontend Developer - Иван Галактионов
-- Designer - Николай Топал
+- Designer - Иван Галактионов
 
 ## Лицензия
 
