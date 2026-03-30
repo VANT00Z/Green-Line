@@ -1,30 +1,118 @@
 from django.db import models
 from django.urls import reverse
+from django.core.exceptions import ValidationError
+from django.core.validators import MinLengthValidator, RegexValidator
 
 
 class User(models.Model):
-    """ Форма пользователя """
-    name = models.CharField(max_length=20)
-    surname = models.TextField(max_length=30)
-    email = models.EmailField(unique=True)
-    password = models.TextField(max_length=255)
+    """ User form """
+
+    name = models.CharField(
+        max_length=20,
+        verbose_name='Имя',
+        validators=[
+            RegexValidator(
+                regex=r'^[а-яА-ЯёЁa-zA-Z\s]+$',
+                message='Имя может содержать только буквы и пробелы',
+            )
+        ],
+        error_messages={
+            'required': 'Имя обязательно для заполнения',
+            'max_length': 'Имя не должно превышать 20 символов',
+            'blank': 'Имя не может быть пустым',
+        }
+    )
+
+    surname = models.TextField(
+        max_length=30,
+        verbose_name='Фамилия',
+        validators=[
+            RegexValidator(
+                regex=r'^[а-яА-ЯёЁa-zA-Z\s]+$',
+                message='Имя может содержать только буквы и пробелы',
+            )
+        ],
+        error_messages={
+            'required': 'Фамилия обязательно для заполнения',
+            'max_length': 'Фамилия не должна превышать 30 символов',
+        }
+    )
+
+    email = models.EmailField(
+        unique=True,
+        verbose_name='Email',
+        error_messages={
+            'required': 'Email обязателен',
+            'invalid': 'Введите корректный email',
+            'unique': 'Пользователь с таким email уже зарегистрирован',
+        }
+    )
+
+    password = models.TextField(
+        max_length=256,
+        verbose_name='Пароль',
+        validators=[
+            MinLengthValidator(
+                8, message='Пароль должен содержать минимум 8 символов'),
+        ]
+    )
 
     class Meta():
+        verbose_name = 'Пользователь'
+        verbose_name_plural = 'Пользователи'
         db_table = 'users'
 
     def get_absolute_url(self):
         return reverse('user-detail-view', args=[str(self.id)])
 
+    def clean(self):
+        super().clean()
+
+        if self.name and len(self.name) < 3:
+            raise ValidationError({'name': 'Имя содержать минимум 3 символа'})
+
+        if self.surname and len(self.surname) < 3:
+            raise ValidationError(
+                {'surname': 'Фамилия должна содержать минимум 3 символа'})
+
+    def save(self, *args, **kwargs):
+        self.full_clean()
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return f"{self.name} {self.surname}"
+
 
 class Delivery(models.Model):
-    """ Форма заказа """
-    adress = models.CharField(max_length=50)
-    date = models.DateTimeField()
+    """ Delivery form """
+
+    DELIVERY_STATUS = [
+        ('pending', 'Ожидает'),
+        ('in_progress', 'В пути'),
+        ('delivered', 'Доставлен'),
+        ('cancelled', 'Отменен'),
+    ]
+
+    adress = models.CharField(
+        max_length=50,
+        verbose_name='Адрес',
+        error_messages={
+            'required': 'Адрес доставки обязателен к заполнению',
+            'max_length': 'Адрес не должен превышать 50 символов',
+        }
+    )
+
+    date = models.DateTimeField(
+        verbose_name='Дата и время доставки',
+    )
+
     weight = models.IntegerField()
     description = models.TextField(max_length=255, blank=True)
     active = models.BooleanField(null=True, default=True)
 
     class Meta():
+        verbose_name = 'Доставка'
+        verbose_name_plural = 'Доставка'
         db_table = 'orders'
 
     def get_absolute_url(self):
