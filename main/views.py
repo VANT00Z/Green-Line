@@ -30,7 +30,7 @@ def contacts(request):
     return render(request, 'main/contacts.html')
 
 
-def ex_info(request):
+def exInfo(request):
     """Страница дополнительной информации"""
     return render(request, 'main/ex_info.html')
 
@@ -43,7 +43,7 @@ def custom_page_not_found_view(request, exception):
 """ Регистрация / Авторизация """
 
 
-def register(request):
+def registration(request):
     if request.method == 'POST':
         name = request.POST.get('register-name')
         surname = request.POST.get('register-surname')
@@ -98,6 +98,15 @@ def authorization(request):
         return redirect('main:delivery')
 
     return redirect('main:index')
+
+
+def setCookie(request, user, value):
+    # set_cookie(user_id=user, value=value, max_age=3600)
+    pass
+
+
+def checkAuth(request):
+    pass
 
 
 """ Доставка/История/Активные """

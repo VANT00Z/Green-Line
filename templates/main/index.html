@@ -20,7 +20,7 @@
           <a href="{% url 'main:index' %}" class="logo">GreenLine</a>
         </header>
         <div class="buttons">
-          <a id="order-button" href="#" name="delivery_button">доставка</a>
+          <a id="orderButton" href="#" name="delivery_button">доставка</a>
           <a id="contact-button" href="{% url 'main:contacts' %}">контакты</a>
           <a id="statistic-button" href="{% url 'main:information' %}">информация</a>
         </div>
@@ -50,7 +50,7 @@
           <input name="register-rep-password" type="text" placeholder="Повтор пароля" />
           <button type="submit">Зарегистрироваться</button>
         </form>
-        <a id="change-button" class="reg-change" href="#">Есть аккаунт?</a>
+        <a id="changeButton" class="reg-change" href="#">Есть аккаунт?</a>
         <a class="close-popup" href="#">Закрыть</a>
       </div>
     </div>
@@ -59,13 +59,13 @@
     <div class="auth-popup-container">
       <div class="auth-popup-body">
         <p>Авторизация</p>
-        <form method="post" action="auth" class="auth-popup-form">
+        <form method="post" action="{% url 'main:auth' %}" class="auth-popup-form">
           {% csrf_token %}
           <input name="auth-mail" type="email" placeholder="Почта" />
           <input name="auth-password" type="password" placeholder="Пароль" />
           <button name="auth-button" type="submit">Авторизоваться</button>
         </form>
-        <a id="change-button" class="reg-change" href="#">Нет аккаунта?</a>
+        <a id="changeButton" class="reg-change" href="#">Нет аккаунта?</a>
         <a class="close-popup" href="#">Закрыть</a>
       </div>
     </div>
