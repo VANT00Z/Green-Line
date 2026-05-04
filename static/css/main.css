@@ -5,10 +5,8 @@
   padding: 0;
 }
 
-/* Base */
 body {
   display: flex;
-  /* margin-top: 0; */
   font-family: "Montserrat";
   font-optical-sizing: auto;
   font-style: normal;
@@ -58,26 +56,27 @@ a {
   }
 
   .content {
-    flex: 1;
     margin-left: 4%;
     margin-top: 2%;
+    flex: 1;
   }
 
   .buttons {
-    font-size: 24px;
-    font-weight: 700;
-    right: 20px;
     padding-top: 10px;
+    font-weight: 700;
+    font-size: 24px;
+    position: fixed;
+    right: 20px;
   }
 
   .ellipse {
+    opacity: 60%;
     width: 843px;
     height: 619px;
-    background-color: rgba(0, 128, 0, 1);
     border-radius: 50%;
-    opacity: 60%;
     margin-left: 35.5%;
     position: absolute;
+    background-color: rgba(0, 128, 0, 1);
   }
 
   .welcome {
@@ -92,17 +91,16 @@ a {
 
 
 /* pad (600 - 900 px) */
-@media screen and (min-width: 768px) and (max-width: 900px) {
+@media screen and (min-width: 600px) and (max-width: 900px) {
   header {
-    text-align: left;
+    text-align: center;
+    padding: 20px 40px;
   }
 
   .logo {
     font-size: 34px;
     font-weight: 900;
     text-shadow: 4px 4px 7px gray;
-    position: absolute;
-    padding: 20px 40px;
   }
 
   .sidebar {
@@ -110,11 +108,9 @@ a {
   }
 
   .buttons {
-    line-height: 50px;
+    text-align: center;
     font-weight: 700;
     font-size: 24px;
-    display: flex;
-    flex-direction: column;
   }
 
   .button {
@@ -137,6 +133,8 @@ a {
   }
 
   .other {
+    margin-top: 120px;
+    text-align: center;
     font-size: 15px;
     padding: 20px 40px;
   }
@@ -144,9 +142,10 @@ a {
 
 
 /* phone (660 px) */
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 600px) {
   header {
     text-align: center;
+    padding: 20px;
   }
 
   .logo {
@@ -160,7 +159,7 @@ a {
   }
 
   .buttons {
-    font-weight: 600;
+    font-weight: 700;
     text-align: center;
     padding: 1px 4px;
     font-size: 14px;
@@ -191,9 +190,6 @@ a {
 }
 
 /* Buttons style */
-.buttons {
-  position: fixed;
-}
 
 .buttons a {
   color: #333;
@@ -202,11 +198,31 @@ a {
   letter-spacing: 3px;
   border-radius: 8px;
   padding: 3px 7px;
+  /* display: none; */
 }
 
 .buttons a:hover {
   animation: buttonsHover 0.2s;
   animation-fill-mode: forwards;
+}
+
+.burger {
+  position: fixed;
+  right: 20px;
+  background-color: rgba(200, 200, 200, 1);
+  padding: 6px 10px;
+  border-radius: 16px;
+  display: none;
+}
+
+.burger span {
+  display: block;
+  width: 30px;
+  height: 5px;
+  background-color: black;
+  margin: 5px 0;
+  transition: 0.3s;
+  border-radius: 16px;
 }
 
 @keyframes buttonsHover {
@@ -264,10 +280,6 @@ a {
     opacity: 1;
     transform: translateY(0);
   }
-}
-
-.upper {
-  display: absolute;
 }
 
 /* Register popup style */
