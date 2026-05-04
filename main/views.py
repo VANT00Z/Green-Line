@@ -2,7 +2,7 @@ from django.shortcuts import render, redirect
 from django.http import HttpResponse
 from .models import User, Delivery
 
-import hashlib  # Для хеширования паролей
+import hashlib
 from django.db import transaction
 from datetime import date
 
