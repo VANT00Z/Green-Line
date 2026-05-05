@@ -101,7 +101,8 @@ def authorization(request):
 
 
 def setCookie(request, user, value):
-    # set_cookie(user_id=user, value=value, max_age=3600)
+    # responce = None
+    # set_cookie(user_id=user, value=value, max_age=3600, httponly=True)
     pass
 
 
