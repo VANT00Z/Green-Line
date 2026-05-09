@@ -10,7 +10,6 @@
 /* laptop (900 px) */
 @media only screen and (min-width: 900px) {
 
-    /* Текст */
     .texts {
         font-size: 26px;
     }
@@ -25,13 +24,13 @@
     }
 
     .text2 {
-        padding: 10px 0 0 30%;
+        right: 5%;
+        position: fixed;
     }
 
     nav {
         display: flex;
-        font-size: 16px;
-        padding: 20px 20px;
+        left: 40px;
     }
 
     .element {
@@ -56,12 +55,15 @@
     }
 
     .text2 {
+        right: 5%;
+        position: fixed;
         padding: 0 20%;
     }
 
     nav {
         display: flex;
         font-size: 14px;
+        left: 40px;
     }
 
     nav ul p {
@@ -113,6 +115,18 @@ body {
     font-weight: 400;
     font-style: normal;
     color: black;
+}
+
+header {
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-content: flex-start;
+}
+
+header p {
+    font-weight: 900;
+    font-size: 20px;
 }
 
 a {
@@ -168,6 +182,8 @@ nav {
     font-weight: 800;
     animation: fadeIn 1.2s ease-in-out;
     cursor: default;
+    position: fixed;
+    bottom: 10px;
 }
 
 .element p {

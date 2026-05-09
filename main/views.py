@@ -3,6 +3,7 @@ from django.http import HttpResponse
 from .models import User, Delivery
 
 import hashlib
+import json
 from django.db import transaction
 from datetime import date
 
@@ -22,7 +23,9 @@ def delivery(request):
 
 def information(request):
     """Страница статистики"""
-    return render(request, 'main/information.html')
+    with open('static/json/info.json', 'r', encoding='utf-8') as json_file:
+        info = json.load(json_file)
+    return render(request, 'main/information.html', {'info': info})
 
 
 def contacts(request):
