@@ -218,3 +218,23 @@ header p {
         padding: 10px 20px;
     }
 }
+
+@media screen and (min-height: 600px) {
+    .warning {
+        display: none;
+    }
+}
+
+@media screen and (max-height: 600px) {
+    button {
+        display: none;
+    }
+
+    .warning {
+        display: block;
+        position: absolute;
+        font-size: 40px;
+        font-weight: 700;
+        padding: 80px 20px;
+    }
+}

@@ -178,3 +178,31 @@ a {
     left: 0;
     padding: 35px;
 }
+
+@media screen and (min-height: 600px) {
+    .warning {
+        display: none;
+    }
+}
+
+@media screen and (max-height: 600px) {
+    .contacts {
+        display: none;
+    }
+
+    .slogan {
+        display: none;
+    }
+
+    .extra-cont {
+        display: none;
+    }
+
+    .warning {
+        display: block;
+        position: absolute;
+        font-size: 40px;
+        font-weight: 700;
+        padding: 80px 20px;
+    }
+}

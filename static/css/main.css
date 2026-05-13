@@ -467,3 +467,27 @@ a {
     box-shadow: 0 0 10px 5px gray;
   }
 }
+
+@media screen and (min-height: 600px) {
+  .warning {
+    display: none;
+  }
+}
+
+@media screen and (max-height: 600px) {
+  .buttons {
+    display: none;
+  }
+
+  .other {
+    display: none;
+  }
+
+  .warning {
+    display: block;
+    position: absolute;
+    font-size: 40px;
+    font-weight: 700;
+    padding: 80px 20px;
+  }
+}
