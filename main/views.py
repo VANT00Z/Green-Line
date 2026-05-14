@@ -115,17 +115,28 @@ def authorization(request):
             data = json.loads(request.body.decode('utf-8'))
         except json.JSONDecodeError:
             return JsonResponse({'success': False, 'message': 'Неверный формат данных'}, status=400)
+
         mail = data.get('email')
         password = data.get('password')
 
         if not mail or not password:
-            return JsonResponse({'success': 'False', 'message': 'Пожалуйста заполните все поля'})
+            return JsonResponse({'success': False, 'message': 'Пожалуйста заполните все поля'})
 
         hashed_password = hashlib.sha256(password.encode()).hexdigest()
 
         try:
             user = User.objects.get(email=mail, password=hashed_password)
-            setCookie(request, user.id, user.email)
+
+            # Установка сессии
+            request.session['user_id'] = user.id
+            request.session['username'] = user.email
+            request.session.set_expiry(3600)
+
+            # Принудительное сохранение
+            request.session.save()
+
+            # Для отладки
+            print(f"Сессия создана: {request.session.session_key}")
 
             return JsonResponse({
                 'success': True,
@@ -134,10 +145,8 @@ def authorization(request):
             })
 
         except User.DoesNotExist:
-            return JsonResponse({'success': 'False', 'message': 'Указаны неверные данные'})
+            return JsonResponse({'success': False, 'message': 'Указаны неверные данные'})
 
-        # request.session['user_id'] = user.id
-        # return redirect('main:delivery')
     return redirect('main:index')
 
 

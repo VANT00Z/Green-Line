@@ -35,6 +35,20 @@ document.addEventListener('DOMContentLoaded', function () {
         }, 3000);
     }
 
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
 
     async function handleRegisterSubmit(event) {
         event.preventDefault();
@@ -56,14 +70,16 @@ document.addEventListener('DOMContentLoaded', function () {
                 body: formData
             });
 
-
             const contentType = response.headers.get('content-type');
             if (contentType && contentType.includes('application/json')) {
                 const data = await response.json();
-                if (data.success === 'False') {
+                if (data.success === 'False' || data.success === false) {
                     showNotification(data.message, true);
-                } else {
-                    window.location.href = '/delivery';
+                } else if (data.success === 'True' || data.success === true) {
+                    showNotification(data.message, false);
+                    setTimeout(() => {
+                        window.location.href = data.redirect || '/delivery';
+                    }, 1000);
                 }
             } else {
                 if (response.redirected) {
@@ -74,21 +90,6 @@ document.addEventListener('DOMContentLoaded', function () {
             console.error('Ошибка:', error);
             showNotification('Ошибка сервера', true);
         }
-    }
-
-    function getCookie(name) {
-        let cookieValue = null;
-        if (document.cookie && document.cookie !== '') {
-            const cookies = document.cookie.split(';');
-            for (let i = 0; i < cookies.length; i++) {
-                const cookie = cookies[i].trim();
-                if (cookie.substring(0, name.length + 1) === (name + '=')) {
-                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
-                    break;
-                }
-            }
-        }
-        return cookieValue;
     }
 
     async function handleAuthSubmit(event) {
@@ -107,9 +108,10 @@ document.addEventListener('DOMContentLoaded', function () {
             const response = await fetch('/auth', {
                 method: 'POST',
                 headers: {
-                    'X-CSRFToken': csrftoken,
+                    'X-CSRFToken': getCookie('csrftoken'),
                     'Content-Type': 'application/json',
                 },
+                credentials: 'include',
                 body: JSON.stringify({
                     email: email,
                     password: password
@@ -118,8 +120,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
             const data = await response.json();
 
-            if (data.success) {
-                showNotification(data.message);
+            if (data.success === true || data.success === 'True') {
+                showNotification(data.message, false);
                 setTimeout(() => {
                     window.location.href = data.redirect;
                 }, 1000);
@@ -134,7 +136,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
     async function checkAuth() {
         try {
-            const response = await fetch('/check_auth');
+            const response = await fetch('/check-auth', {
+                method: 'GET',
+                credentials: 'include'
+            });
             const data = await response.json();
             return data.authenticated;
         } catch (error) {
@@ -143,29 +148,29 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    // if (registerForm) registerForm.addEventListener('submit', handleRegisterSubmit);
-    // if (authForm) authForm.addEventListener('submit', handleAuthSubmit);
-
+    // Подключаем обработчики форм
+    if (registerForm) registerForm.addEventListener('submit', handleRegisterSubmit);
+    if (authForm) authForm.addEventListener('submit', handleAuthSubmit);
 
     function openPopup() {
-        registerPopup.style.display = 'block';
-        authPopup.style.display = 'none';
-        isReg = true;
+        if (isReg) {
+            registerPopup.style.display = 'block';
+            authPopup.style.display = 'none';
+        } else {
+            registerPopup.style.display = 'none';
+            authPopup.style.display = 'block';
+        }
     }
 
-
     function closePopup() {
-        if (isReg) {
-            registerPopup.style.display = 'none';
-        }
-        else {
-            authPopup.style.display = 'none';
-        }
+        registerPopup.style.display = 'none';
+        authPopup.style.display = 'none';
     }
 
     mainOrder.forEach(button => {
         button.addEventListener('click', function (event) {
             event.preventDefault();
+            isReg = true; // По умолчанию показываем регистрацию
             openPopup();
         });
     });
@@ -189,19 +194,23 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
-    closeButton.addEventListener('click', closePopup);
+    if (closeButton) {
+        closeButton.addEventListener('click', function (event) {
+            event.preventDefault();
+            closePopup();
+        });
+    }
 
     changeButtons.forEach(button => {
         button.addEventListener('click', function (event) {
             event.preventDefault();
+            isReg = !isReg;
             if (isReg) {
-                registerPopup.style.display = 'none';
-                authPopup.style.display = 'block';
-                isReg = false;
-            } else {
                 registerPopup.style.display = 'block';
                 authPopup.style.display = 'none';
-                isReg = true;
+            } else {
+                registerPopup.style.display = 'none';
+                authPopup.style.display = 'block';
             }
         });
     });
