@@ -1,5 +1,5 @@
 from django.shortcuts import render, redirect
-from django.http import HttpResponse
+from django.http import JsonResponse
 from .models import User, Delivery
 
 import hashlib
@@ -55,11 +55,17 @@ def registration(request):
         ex_password = request.POST.get('register-rep-password')
 
         if not all([name, surname, email, password]):
-            print('Not all inputs passed')
-            return redirect('main:index')
+            response = {
+                'success': 'False',
+                'message': 'Не все поля заполнены'
+            }
+            return JsonResponse(response)
         elif password != ex_password:
-            print('ex password not like password')
-            return redirect('main:index')
+            response = {
+                'success': 'False',
+                'message': 'Пароли должны быть одинаковыми'
+            }
+            return JsonResponse(response)
 
         try:
             hashed_password = hashlib.sha256(
@@ -80,7 +86,13 @@ def registration(request):
 
         except Exception as e:
             print(f'Произошла ошибка: {str(e)}')
-            return redirect('main:index')
+            response = {
+                'success': 'False',
+                'message': 'Ошибка сервера'
+            }
+            return JsonResponse(response)
+            # print(f'Произошла ошибка: {str(e)}')
+            # return redirect('main:index')
 
     return redirect('main:index')
 
@@ -96,8 +108,11 @@ def authorization(request):
             in_mail = User.objects.get(email=in_mail)
             in_password = User.objects.get(password=hashed_password)
         except:
-            print('Указаны неверные данные')
-            return redirect('main:index')
+            response = {
+                'success': 'False',
+                'message': 'Указаны неверные данные'
+            }
+            return JsonResponse(response)
         return redirect('main:delivery')
 
     return redirect('main:index')
