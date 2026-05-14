@@ -60,7 +60,7 @@
     <div class="auth-popup-container">
       <div class="auth-popup-body">
         <p>Авторизация</p>
-        <form method="post" action="{% url 'main:auth' %}" class="auth-popup-form" id="authZ-form">
+        <form method="post" action="{% url 'main:auth' %}" class="auth-popup-form" id="auth-form">
           {% csrf_token %}
           <input name="auth-mail" type="email" placeholder="Почта" />
           <input name="auth-password" type="password" placeholder="Пароль" />

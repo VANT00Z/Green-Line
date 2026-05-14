@@ -69,7 +69,7 @@ def registration(request):
 
         try:
             hashed_password = hashlib.sha256(
-                password.encode()).hexdigest()  # Хеширование пароля
+                password.encode()).hexdigest()
 
             with transaction.atomic():
                 user = User.objects.create(
@@ -80,9 +80,23 @@ def registration(request):
                 )
 
                 user.save()
+            if request.content_type == 'application/json':
+                return JsonResponse({
+                    'success': True,
+                    'message': 'Регистрация успешна',
+                    'redirect': '/delivery'
+                })
+            else:
+                return redirect('main:delivery')
 
-            print(f'New registration: {name, surname}')
-            return redirect('main:delivery')
+        except Exception as e:
+            if request.content_type == 'application/json':
+                return JsonResponse({
+                    'success': False,
+                    'message': f'Ошибка: {str(e)}'
+                })
+            else:
+                return redirect('main:index')
 
         except Exception as e:
             print(f'Произошла ошибка: {str(e)}')
@@ -91,41 +105,52 @@ def registration(request):
                 'message': 'Ошибка сервера'
             }
             return JsonResponse(response)
-            # print(f'Произошла ошибка: {str(e)}')
-            # return redirect('main:index')
 
     return redirect('main:index')
 
 
 def authorization(request):
     if request.method == 'POST':
-        in_mail = request.POST.get('auth-mail')
-        in_password = request.POST.get('auth-password')
-        hashed_password = hashlib.sha256(
-            in_password.encode()).hexdigest()
+        try:
+            data = json.loads(request.body.decode('utf-8'))
+        except json.JSONDecodeError:
+            return JsonResponse({'success': False, 'message': 'Неверный формат данных'}, status=400)
+        mail = data.get('email')
+        password = data.get('password')
+
+        if not mail or not password:
+            return JsonResponse({'success': 'False', 'message': 'Пожалуйста заполните все поля'})
+
+        hashed_password = hashlib.sha256(password.encode()).hexdigest()
 
         try:
-            in_mail = User.objects.get(email=in_mail)
-            in_password = User.objects.get(password=hashed_password)
-        except:
-            response = {
-                'success': 'False',
-                'message': 'Указаны неверные данные'
-            }
-            return JsonResponse(response)
-        return redirect('main:delivery')
+            user = User.objects.get(email=mail, password=hashed_password)
+            setCookie(request, user.id, user.email)
 
+            return JsonResponse({
+                'success': True,
+                'message': 'Авторизация успешна',
+                'redirect': '/delivery'
+            })
+
+        except User.DoesNotExist:
+            return JsonResponse({'success': 'False', 'message': 'Указаны неверные данные'})
+
+        # request.session['user_id'] = user.id
+        # return redirect('main:delivery')
     return redirect('main:index')
 
 
-def setCookie(request, user, value):
-    # responce = None
-    # set_cookie(user_id=user, value=value, max_age=3600, httponly=True)
-    pass
+def setCookie(request, user_id, username):
+    request.session['user_id'] = user_id
+    request.session['username'] = username
+    request.session.set_expiry(3600)
 
 
 def checkAuth(request):
-    pass
+    if request.session.get('user_id'):
+        return JsonResponse({'authenticated': True})
+    return JsonResponse({'authenticated': False})
 
 
 """ Доставка/История/Активные """
@@ -161,13 +186,13 @@ def makeOrder(request):
         return redirect('main:index')
 
 
-def History(request):
+def history(request):
     """ Просмотр истории """
     if request.method == 'POST':
         return redirect('main:delivery')
 
 
-def Active(request):
+def active(request):
     """ Просмотр активных """
     if request.method == 'POST':
         return redirect('main:delivery')

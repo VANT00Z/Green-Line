@@ -40,58 +40,55 @@ document.addEventListener('DOMContentLoaded', function () {
         event.preventDefault();
 
         const form = event.target;
-        const name = form.querySelector('input[name="register-name"]').value.trim();
-        const surname = form.querySelector('input[name="register-surname"]').value.trim();
-        const email = form.querySelector('input[name="register-email"]').value.trim();
-        const password = form.querySelector('input[name="register-password"]').value;
-        const repPassword = form.querySelector('input[name="register-rep-password"]').value;
-
-        if (!name || !surname || !email || !password || !repPassword) {
-            showNotification('Заполните все поля', true);
-            return;
-        }
-
-        if (password !== repPassword) {
-            showNotification('Пароли не совпадают', true);
-            return;
-        }
-
-        if (password.length < 6) {
-            showNotification('Пароль должен быть не менее 6 символов', true);
-            return;
-        }
+        const formData = new FormData();
+        formData.append('register-name', form.querySelector('input[name="register-name"]').value.trim());
+        formData.append('register-surname', form.querySelector('input[name="register-surname"]').value.trim());
+        formData.append('register-email', form.querySelector('input[name="register-email"]').value.trim());
+        formData.append('register-password', form.querySelector('input[name="register-password"]').value);
+        formData.append('register-rep-password', form.querySelector('input[name="register-rep-password"]').value);
 
         try {
             const response = await fetch('/register', {
                 method: 'POST',
                 headers: {
-                    'X-CSRFToken': csrftoken,
-                    'Content-Type': 'application/json',
+                    'X-CSRFToken': getCookie('csrftoken'),
                 },
-                body: JSON.stringify({
-                    name: name,
-                    surname: surname,
-                    email: email,
-                    password: password,
-                    rep_password: repPassword
-                })
+                body: formData
             });
 
-            const data = await response.json();
 
-            if (data.success) {
-                showNotification(data.message);
-                setTimeout(() => {
-                    window.location.href = data.redirect;
-                }, 1000);
+            const contentType = response.headers.get('content-type');
+            if (contentType && contentType.includes('application/json')) {
+                const data = await response.json();
+                if (data.success === 'False') {
+                    showNotification(data.message, true);
+                } else {
+                    window.location.href = '/delivery';
+                }
             } else {
-                showNotification(data.message, true);
+                if (response.redirected) {
+                    window.location.href = response.url;
+                }
             }
         } catch (error) {
-            console.log(error)
             console.error('Ошибка:', error);
             showNotification('Ошибка сервера', true);
         }
+    }
+
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
     }
 
     async function handleAuthSubmit(event) {
@@ -146,17 +143,17 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    if (registerForm) registerForm.addEventListener('submit', handleRegisterSubmit);
-    if (authForm) authForm.addEventListener('submit', handleAuthSubmit);
+    // if (registerForm) registerForm.addEventListener('submit', handleRegisterSubmit);
+    // if (authForm) authForm.addEventListener('submit', handleAuthSubmit);
 
-    // Open
+
     function openPopup() {
         registerPopup.style.display = 'block';
         authPopup.style.display = 'none';
         isReg = true;
     }
 
-    // Close
+
     function closePopup() {
         if (isReg) {
             registerPopup.style.display = 'none';
