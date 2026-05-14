@@ -42,7 +42,7 @@
     <div class="register-popup-container">
       <div class="register-popup-body">
         <p>Регистрация</p>
-        <form method="post" action="{% url 'main:register' %}" class="reg-popup-form" id='register-form'>
+        <form method="post" action="{% url 'main:register' %}" class="reg-popup-form" id="register-form">
           {% csrf_token %}
           <input name="register-name" type="text" placeholder="Имя" />
           <input name="register-surname" type="text" placeholder="Фамилия" />
@@ -60,7 +60,7 @@
     <div class="auth-popup-container">
       <div class="auth-popup-body">
         <p>Авторизация</p>
-        <form method="post" action="{% url 'main:auth' %}" class="auth-popup-form" id="auth-form">
+        <form method="post" action="{% url 'main:auth' %}" class="auth-popup-form" id="authZ-form">
           {% csrf_token %}
           <input name="auth-mail" type="email" placeholder="Почта" />
           <input name="auth-password" type="password" placeholder="Пароль" />
