@@ -9,8 +9,7 @@ SECRET_KEY = 'django-insecure-%lbbu0a=8ra-m$ro17)sfs4!q&)493l+wis985tzw=--eq!nmv
 
 DEBUG = True
 
-ALLOWED_HOSTS = ['172.31.123.122', '127.0.0.1',
-                 'greenline-greenline.amvera.io']
+ALLOWED_HOSTS = ['127.0.0.1', 'greenline-greenline.amvera.io']
 
 
 SESSION_COOKIE_AGE = 86400
