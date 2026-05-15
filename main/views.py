@@ -127,15 +127,12 @@ def authorization(request):
         try:
             user = User.objects.get(email=mail, password=hashed_password)
 
-            # Установка сессии
             request.session['user_id'] = user.id
             request.session['username'] = user.email
             request.session.set_expiry(3600)
 
-            # Принудительное сохранение
             request.session.save()
 
-            # Для отладки
             print(f"Сессия создана: {request.session.session_key}")
 
             return JsonResponse({
@@ -173,7 +170,6 @@ def makeOrder(request):
         description = request.POST.get('delivery-description')
 
         if not all([adress, date, weight]):
-            print('Not all inputs passed')
             return redirect('main:delivery')
 
         try:
