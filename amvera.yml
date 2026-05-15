@@ -11,7 +11,7 @@ build:
 run:
   persistenceMount: /data
   scriptName: manage.py
-  containerPort: 80
+  containerPort: 8000
   servicePort: 80
   command: python manage.py runserver
 serviceType: compute
