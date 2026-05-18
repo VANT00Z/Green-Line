@@ -9,7 +9,7 @@ SECRET_KEY = 'django-insecure-%lbbu0a=8ra-m$ro17)sfs4!q&)493l+wis985tzw=--eq!nmv
 
 DEBUG = True
 
-ALLOWED_HOSTS = ['0.0.0.0']
+ALLOWED_HOSTS = ['0.0.0.0', '127.0.0.1', '172.31.123.190']
 
 
 SESSION_COOKIE_AGE = 86400
