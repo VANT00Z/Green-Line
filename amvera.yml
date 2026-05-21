@@ -1,17 +1,16 @@
----
 version: null
 meta:
   environment: python
   toolchain:
     name: pip
-    version: 3.11
+    version: "3.11"
 build:
   requirementsPath: requirements.txt
   useCache: true
 run:
   persistenceMount: /data
-  scriptName: manage.py
+  scriptName: gunicorn
   containerPort: 8000
   servicePort: 80
-  command: python manage.py runserver
+  command: gunicorn greenline_project.wsgi:application --bind 0.0.0.0:8000
 serviceType: compute

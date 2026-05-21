@@ -98,14 +98,6 @@ def registration(request):
             else:
                 return redirect('main:index')
 
-        except Exception as e:
-            print(f'Произошла ошибка: {str(e)}')
-            response = {
-                'success': 'False',
-                'message': 'Ошибка сервера'
-            }
-            return JsonResponse(response)
-
     return redirect('main:index')
 
 
@@ -148,8 +140,11 @@ def authorization(request):
 
 
 def setCookie(request, user_id, username):
-    request.session['user_id'] = user_id
-    request.session['username'] = username
+    if request.method == 'POST':
+        data = json.loads(request.body)
+        request.session['user_id'] = data.get('user_id')
+        request.session['username'] = data.get('username')
+        return JsonResponse({'success': True})
     request.session.set_expiry(3600)
 
 
