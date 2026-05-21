@@ -11,6 +11,15 @@ DEBUG = True
 
 ALLOWED_HOSTS = ['0.0.0.0', 'greenline-greenline.amvera.io']
 
+CSRF_TRUSTED_ORIGINS = [
+    'https://greenline-greenline.amvera.io',
+    'http://greenline-greenline.amvera.io',
+]
+
+CSRF_COOKIE_SECURE = False
+SESSION_COOKIE_SECURE = False
+CSRF_COOKIE_SAMESITE = 'Lax'
+SESSION_COOKIE_SAMESITE = 'Lax'
 
 SESSION_COOKIE_AGE = 86400
 SESSION_EXPIRE_AT_BROWSER_CLOSE = True
