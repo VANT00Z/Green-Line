@@ -76,9 +76,9 @@ prjct-1/
 
 ## Разработчики
 
-- Backend Developer - Иван Галактионов
-- Frontend Developer - Иван Галактионов
-- Designer - Иван Галактионов
+- Backend Developer - VANT00Z
+- Frontend Developer - VANT00Z
+- Designer - VANT00Z
 
 ## Лицензия
 
