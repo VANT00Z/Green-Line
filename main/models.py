@@ -104,16 +104,41 @@ class Delivery(models.Model):
 
     date = models.DateTimeField(
         verbose_name='Дата и время доставки',
+        null=True,
+        blank=False
     )
 
-    weight = models.IntegerField()
-    description = models.TextField(max_length=255, blank=True)
-    active = models.BooleanField(null=True, default=True)
+    weight = models.IntegerField(
+        verbose_name="Вес",
+        null=True,
+        blank=False
+    )
+
+    description = models.TextField(
+        verbose_name="Описание",
+        max_length=255,
+        blank=True,
+        null=True
+    )
+
+    active = models.BooleanField(
+        verbose_name="Статус заказа",
+        null=True,
+        default=True
+    )
+
+    create_at = models.DateTimeField(
+        auto_now_add=True,
+        verbose_name="Время создания"
+    )
 
     class Meta():
         verbose_name = 'Доставка'
         verbose_name_plural = 'Доставка'
         db_table = 'orders'
+
+    def __str__(self):
+        return f"Заказ на адресс {self.adress}"
 
     def get_absolute_url(self):
         return reverse('delivery-detail-view', args=[str(self.id)])

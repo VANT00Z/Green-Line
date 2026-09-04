@@ -177,7 +177,6 @@ def makeOrder(request):
                     active=True
                 )
                 order.save()
-            print('New order')
             return redirect('main:delivery')
         except Exception as e:
             print(f'Ошибка: {e}')
