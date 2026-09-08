@@ -31,10 +31,10 @@ class AdminDelivery(admin.ModelAdmin):
         }),
 
         ('Общая информация о заказе', {
-            'fields': ('weight', 'active'),
+            'fields': ('id', 'weight', 'active'),
         }),
-
     )
+    list_display = ('id', )
 
 
 admin.site.site_header = "Админ панель"

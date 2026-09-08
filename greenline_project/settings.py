@@ -9,7 +9,7 @@ SECRET_KEY = 'django-insecure-%lbbu0a=8ra-m$ro17)sfs4!q&)493l+wis985tzw=--eq!nmv
 
 DEBUG = True
 
-ALLOWED_HOSTS = ['0.0.0.0', 'greenline-greenline.amvera.io', '127.0.0.1']
+ALLOWED_HOSTS = []
 
 CSRF_TRUSTED_ORIGINS = [
     'https://greenline-greenline.amvera.io',

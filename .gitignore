@@ -1,0 +1,5 @@
+.venv/
+.vscode/
+.amvera.yml
+.Procfile
+.run.sh
