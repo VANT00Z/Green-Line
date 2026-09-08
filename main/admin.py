@@ -15,7 +15,7 @@ class appConfig(AppConfig):
 class AdminUser(admin.ModelAdmin):
     fieldsets = (
         ('Информация пользователя', {
-            'fields': ('name', 'surname', 'email')
+            'fields': ('name', 'surname', 'email', 'password')
         }),
     )
 
@@ -31,10 +31,11 @@ class AdminDelivery(admin.ModelAdmin):
         }),
 
         ('Общая информация о заказе', {
-            'fields': ('id', 'weight', 'active'),
+            'fields': ('weight', 'active'),
         }),
     )
-    list_display = ('id', )
+    list_display = ('id', 'adress', 'description', 'date', 'weight', 'active')
+    list_filter = ('active', )
 
 
 admin.site.site_header = "Админ панель"

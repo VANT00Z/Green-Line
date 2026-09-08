@@ -1,5 +1,6 @@
 from django.db import models
 from django.urls import reverse
+from django.utils import timezone
 from django.core.exceptions import ValidationError
 from django.core.validators import MinLengthValidator, RegexValidator
 
@@ -23,7 +24,7 @@ class User(models.Model):
         }
     )
 
-    surname = models.TextField(
+    surname = models.CharField(
         max_length=30,
         verbose_name='Фамилия',
         validators=[
@@ -48,7 +49,7 @@ class User(models.Model):
         }
     )
 
-    password = models.TextField(
+    password = models.CharField(
         max_length=256,
         verbose_name='Пароль',
         validators=[
@@ -58,8 +59,8 @@ class User(models.Model):
     )
 
     class Meta():
-        verbose_name = 'Пользователь'
-        verbose_name_plural = 'Пользователи'
+        verbose_name = 'пользователь'
+        verbose_name_plural = 'пользователи'
         db_table = 'users'
 
     def get_absolute_url(self):
@@ -133,8 +134,8 @@ class Delivery(models.Model):
     )
 
     class Meta():
-        verbose_name = 'Доставка'
-        verbose_name_plural = 'Доставка'
+        verbose_name = 'заказ'
+        verbose_name_plural = 'заказы'
         db_table = 'orders'
 
     def __str__(self):
