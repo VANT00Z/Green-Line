@@ -1,6 +1,6 @@
 from django.contrib import admin
 from django.apps import AppConfig
-from .models import User
+from .models import User, Delivery
 
 
 class appConfig(AppConfig):
@@ -13,4 +13,29 @@ class appConfig(AppConfig):
 
 @admin.register(User)
 class AdminUser(admin.ModelAdmin):
-    fieldsets = ((), {'fields': ('name')})
+    fieldsets = (
+        ('Информация пользователя', {
+            'fields': ('name', 'surname', 'email')
+        }),
+    )
+
+    list_display = ('id', 'name', 'surname', 'email')
+    search_fields = ('name', 'surname', 'email')
+
+
+@admin.register(Delivery)
+class AdminDelivery(admin.ModelAdmin):
+    fieldsets = (
+        ('Информация курьера', {
+            'fields': ('adress', 'date', 'description')
+        }),
+
+        ('Общая информация о заказе', {
+            'fields': ('weight', 'active'),
+        }),
+
+    )
+
+
+admin.site.site_header = "Админ панель"
+admin.site.index_title = "Добро пожаловать"
